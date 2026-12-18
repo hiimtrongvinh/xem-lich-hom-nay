@@ -14,20 +14,42 @@ const solarDay = ref(todayState.value.getDate())
 const solarMonth = ref(todayState.value.getMonth() + 1)
 const solarYear = ref(todayState.value.getFullYear())
 
-// Lunar Inputs
-const lunarDay = ref(15)
-const lunarMonth = ref(8)
-const lunarYear = ref(todayState.value.getFullYear())
-const lunarLeap = ref(false)
+// Lunar Inputs (default to today's lunar date)
+const initialLunar = convertSolar2Lunar(
+  todayState.value.getDate(),
+  todayState.value.getMonth() + 1,
+  todayState.value.getFullYear()
+)
+const lunarDay = ref(initialLunar[0])
+const lunarMonth = ref(initialLunar[1])
+const lunarYear = ref(initialLunar[2])
+const lunarLeap = ref(initialLunar[3] === 1)
 
-onMounted(() => {
-  todayState.value = new Date()
-  
+function syncTodayInputs() {
   const today = new Date()
+  todayState.value = today
+
   solarDay.value = today.getDate()
   solarMonth.value = today.getMonth() + 1
   solarYear.value = today.getFullYear()
-  lunarYear.value = today.getFullYear()
+
+  const [ld, lm, ly, lleap] = convertSolar2Lunar(
+    today.getDate(),
+    today.getMonth() + 1,
+    today.getFullYear()
+  )
+  lunarDay.value = ld
+  lunarMonth.value = lm
+  lunarYear.value = ly
+  lunarLeap.value = lleap === 1
+}
+
+onMounted(() => {
+  syncTodayInputs()
+})
+
+watch(isSolarToLunar, () => {
+  syncTodayInputs()
 })
 
 // Options arrays
@@ -188,7 +210,7 @@ useSeoMeta({
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-4">
                 <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
-                  Nhập ngày {{ isSolarToLunar ? 'dương lịch' : 'âm lịch' }}
+                  Chọn ngày {{ isSolarToLunar ? 'dương lịch' : 'âm lịch' }}
                 </h2>
                 <label v-if="!isSolarToLunar" for="lunar-leap-chk" class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 select-none cursor-pointer font-medium">
                   <input 

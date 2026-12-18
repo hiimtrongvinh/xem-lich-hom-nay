@@ -41,14 +41,32 @@ const convDay = ref(todayState.value.getDate())
 const convMonth = ref(todayState.value.getMonth() + 1)
 const convYear = ref(todayState.value.getFullYear())
 
+function syncQuickConvToToday(solarMode) {
+  const today = new Date()
+  if (solarMode) {
+    convDay.value = today.getDate()
+    convMonth.value = today.getMonth() + 1
+    convYear.value = today.getFullYear()
+  } else {
+    const [ld, lm, ly] = convertSolar2Lunar(
+      today.getDate(),
+      today.getMonth() + 1,
+      today.getFullYear()
+    )
+    convDay.value = ld
+    convMonth.value = lm
+    convYear.value = ly
+  }
+}
+
 onMounted(() => {
   activeDate.value = new Date()
   todayState.value = new Date()
-  
-  const today = new Date()
-  convDay.value = today.getDate()
-  convMonth.value = today.getMonth() + 1
-  convYear.value = today.getFullYear()
+  syncQuickConvToToday(isSolarToLunar.value)
+})
+
+watch(isSolarToLunar, (newMode) => {
+  syncQuickConvToToday(newMode)
 })
 
 const convDayOptions = computed(() => {
