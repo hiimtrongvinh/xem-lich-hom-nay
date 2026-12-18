@@ -172,7 +172,7 @@ const currentMonthRoute = computed(() => {
       <p class="font-medium text-slate-700 dark:text-slate-300">
       © 2026 Xem Lịch Hôm Nay. 
       <span class="text-slate-500 font-normal">| Phát triển bởi 
-        <a href="https://lilytech.com.vn/" target="_blank" rel="noopener" class="text-amber-600 hover:underline font-semibold">Lilytech</a>
+        <a href="https://github.com/hiimtrongvinh/" target="_blank" rel="noopener noreferrer" class="text-amber-600 hover:underline font-semibold">@hiimtrongvinh</a>
       </span>
     </p>
 
