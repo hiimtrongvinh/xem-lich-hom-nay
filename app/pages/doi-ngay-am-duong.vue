@@ -33,10 +33,19 @@ onMounted(() => {
 // Options arrays
 const solarDayOptions = computed(() => {
   const daysInMonth = new Date(solarYear.value, solarMonth.value, 0).getDate()
-  return Array.from({ length: daysInMonth }, (_, i) => i + 1)
+  return Array.from({ length: daysInMonth }, (_, i) => ({
+    label: String(i + 1).padStart(2, '0'),
+    value: i + 1
+  }))
 })
-const lunarDayOptions = Array.from({ length: 30 }, (_, i) => i + 1)
-const monthOptions = Array.from({ length: 12 }, (_, i) => i + 1)
+const lunarDayOptions = Array.from({ length: 30 }, (_, i) => ({
+  label: String(i + 1).padStart(2, '0'),
+  value: i + 1
+}))
+const monthOptions = Array.from({ length: 12 }, (_, i) => ({
+  label: String(i + 1).padStart(2, '0'),
+  value: i + 1
+}))
 const yearOptions = Array.from({ length: 101 }, (_, i) => 1970 + i) // 1970 to 2070
 
 watch([solarMonth, solarYear], ([newM, newY]) => {
@@ -200,62 +209,56 @@ useSeoMeta({
                 </label>
               </div>
               
-              <div class="flex flex-wrap items-center gap-x-5 sm:gap-x-8 gap-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
                 <!-- Ngày đầu vào -->
                 <div class="flex items-center gap-2.5 sm:gap-3">
                   <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Ngày</span>
-                  <select 
+                  <CustomSelect
                     v-if="isSolarToLunar"
-                    v-model.number="solarDay" 
-                    class="custom-select w-20 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
-                  >
-                    <option v-for="d in solarDayOptions" :key="d" :value="d">{{ String(d).padStart(2, '0') }}</option>
-                  </select>
-                  <select 
+                    v-model="solarDay"
+                    :options="solarDayOptions"
+                    button-class="w-20 px-2.5 py-2 text-base font-bold"
+                  />
+                  <CustomSelect
                     v-else
-                    v-model.number="lunarDay" 
-                    class="custom-select w-20 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
-                  >
-                    <option v-for="d in lunarDayOptions" :key="d" :value="d">{{ String(d).padStart(2, '0') }}</option>
-                  </select>
+                    v-model="lunarDay"
+                    :options="lunarDayOptions"
+                    button-class="w-20 px-2.5 py-2 text-base font-bold"
+                  />
                 </div>
 
                 <!-- Tháng đầu vào -->
                 <div class="flex items-center gap-2.5 sm:gap-3">
                   <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Tháng</span>
-                  <select 
+                  <CustomSelect
                     v-if="isSolarToLunar"
-                    v-model.number="solarMonth" 
-                    class="custom-select w-20 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
-                  >
-                    <option v-for="m in monthOptions" :key="m" :value="m">{{ String(m).padStart(2, '0') }}</option>
-                  </select>
-                  <select 
+                    v-model="solarMonth"
+                    :options="monthOptions"
+                    button-class="w-20 px-2.5 py-2 text-base font-bold"
+                  />
+                  <CustomSelect
                     v-else
-                    v-model.number="lunarMonth" 
-                    class="custom-select w-20 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
-                  >
-                    <option v-for="m in monthOptions" :key="m" :value="m">{{ String(m).padStart(2, '0') }}</option>
-                  </select>
+                    v-model="lunarMonth"
+                    :options="monthOptions"
+                    button-class="w-20 px-2.5 py-2 text-base font-bold"
+                  />
                 </div>
 
                 <!-- Năm đầu vào -->
                 <div class="flex items-center gap-2.5 sm:gap-3">
                   <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Năm</span>
-                  <select 
+                  <CustomSelect
                     v-if="isSolarToLunar"
-                    v-model.number="solarYear" 
-                    class="custom-select w-24 sm:w-28 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
-                  >
-                    <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}</option>
-                  </select>
-                  <select 
+                    v-model="solarYear"
+                    :options="yearOptions"
+                    button-class="w-24 sm:w-28 px-2.5 py-2 text-base font-bold"
+                  />
+                  <CustomSelect
                     v-else
-                    v-model.number="lunarYear" 
-                    class="custom-select w-24 sm:w-28 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
-                  >
-                    <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}</option>
-                  </select>
+                    v-model="lunarYear"
+                    :options="yearOptions"
+                    button-class="w-24 sm:w-28 px-2.5 py-2 text-base font-bold"
+                  />
                 </div>
               </div>
             </div>
@@ -271,7 +274,7 @@ useSeoMeta({
                 </span>
               </div>
               
-              <div v-if="conversionResult.success" class="flex flex-wrap items-center gap-x-5 sm:gap-x-8 gap-y-3">
+              <div v-if="conversionResult.success" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
                 <!-- Ngày đầu ra -->
                 <div class="flex items-center gap-2.5 sm:gap-3">
                   <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Ngày</span>

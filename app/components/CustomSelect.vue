@@ -1,0 +1,120 @@
+<script setup>
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+
+const props = defineProps({
+  modelValue: {
+    type: [String, Number],
+    required: true
+  },
+  options: {
+    type: Array,
+    required: true
+  },
+  buttonClass: {
+    type: String,
+    default: 'w-20 px-2.5 py-2 text-base font-bold'
+  },
+  align: {
+    type: String,
+    default: 'center'
+  }
+})
+
+const emit = defineEmits(['update:modelValue', 'change'])
+
+const isOpen = ref(false)
+const containerRef = ref(null)
+
+const normalizedOptions = computed(() => {
+  return props.options.map((opt) => {
+    if (typeof opt === 'object' && opt !== null) {
+      return { label: String(opt.label), value: opt.value }
+    }
+    return { label: String(opt), value: opt }
+  })
+})
+
+const selectedLabel = computed(() => {
+  const found = normalizedOptions.value.find((o) => o.value === props.modelValue)
+  return found ? found.label : String(props.modelValue)
+})
+
+function toggle() {
+  isOpen.value = !isOpen.value
+}
+
+function selectOption(value) {
+  emit('update:modelValue', value)
+  emit('change', value)
+  isOpen.value = false
+}
+
+function handleClickOutside(e) {
+  if (containerRef.value && !containerRef.value.contains(e.target)) {
+    isOpen.value = false
+  }
+}
+
+function handleKeydown(e) {
+  if (e.key === 'Escape') {
+    isOpen.value = false
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', handleClickOutside)
+  document.addEventListener('keydown', handleKeydown)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClickOutside)
+  document.removeEventListener('keydown', handleKeydown)
+})
+</script>
+
+<template>
+  <div ref="containerRef" class="relative inline-block">
+    <button
+      type="button"
+      @click="toggle"
+      :class="[
+        'bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer flex items-center justify-between gap-1.5',
+        isOpen ? 'border-amber-500 ring-2 ring-amber-500/20' : '',
+        buttonClass
+      ]"
+    >
+      <span :class="['flex-1 truncate', align === 'center' ? 'text-center' : 'text-left']">{{ selectedLabel }}</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2.5"
+        stroke="currentColor"
+        class="w-3 h-3 text-slate-500 dark:text-slate-400 shrink-0 transition-transform duration-150"
+        :class="isOpen ? 'rotate-180 text-amber-600 dark:text-amber-400' : ''"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+      </svg>
+    </button>
+
+    <div
+      v-if="isOpen"
+      class="absolute left-0 right-0 mt-1.5 z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg max-h-56 overflow-y-auto py-1"
+    >
+      <button
+        v-for="opt in normalizedOptions"
+        :key="opt.value"
+        type="button"
+        @click="selectOption(opt.value)"
+        :class="[
+          'w-full px-2.5 py-1.5 text-sm transition-colors text-center block',
+          opt.value === modelValue
+            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400 font-bold'
+            : 'text-slate-700 dark:text-slate-300 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-300 font-medium'
+        ]"
+      >
+        {{ opt.label }}
+      </button>
+    </div>
+  </div>
+</template>

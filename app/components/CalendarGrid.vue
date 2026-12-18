@@ -153,26 +153,18 @@ function isSpecialLunarDay(day) {
       
       <!-- Middle Controls -->
       <div class="flex items-center justify-center gap-2 order-1 sm:order-none w-full sm:w-auto">
-        <select 
-          v-model="selectedMonth" 
-          class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 text-slate-800 dark:text-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none transition-all custom-select cursor-pointer"
-        >
-          <option v-for="(name, index) in monthNames" :key="index" :value="index">
-            {{ name }}
-          </option>
-        </select>
+        <CustomSelect
+          v-model="selectedMonth"
+          :options="monthNames.map((name, index) => ({ label: name, value: index }))"
+          button-class="w-28 px-2.5 py-2 text-xs font-medium"
+        />
 
-        <div class="relative w-24">
-          <input 
-            v-model="selectedYear" 
-            list="years-list"
-            class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 text-slate-800 dark:text-slate-200 rounded-xl px-2.5 py-2 text-xs font-medium focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:outline-none transition-all custom-select"
-            @change="goToMonthYear"
-          />
-          <datalist id="years-list">
-            <option v-for="y in yearOptions" :key="y" :value="y">Năm {{ y }}</option>
-          </datalist>
-        </div>
+        <CustomSelect
+          v-model="selectedYear"
+          :options="yearOptions"
+          button-class="w-20 px-2.5 py-2 text-xs font-medium"
+          @change="goToMonthYear"
+        />
 
         <button 
           @click="goToMonthYear" 
