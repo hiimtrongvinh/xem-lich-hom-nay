@@ -161,7 +161,7 @@ useSeoMeta({
             <!-- Header -->
             <div class="space-y-1.5">
               <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Công Cụ Đổi Ngày Âm Dương</h1>
-              <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Chuyển đổi qua lại giữa lịch âm và lịch dương kèm thông tin chi tiết</p>
+              <p class="text-slate-500 dark:text-slate-400 text-base leading-relaxed">Chuyển đổi qua lại giữa lịch âm và lịch dương kèm thông tin chi tiết</p>
             </div>
 
             <!-- Mode Switcher -->
@@ -310,18 +310,18 @@ useSeoMeta({
     </div>
 
     <!-- Detailed Interpretation Section -->
-    <div v-if="targetLunarInfo && conversionResult.success" class="glass-panel rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+    <div v-if="targetLunarInfo && conversionResult.success" class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-5">
       <div>
         <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Luận giải ngày đã chuyển đổi ({{ targetLunarInfo.solarDay }}/{{ targetLunarInfo.solarMonth }}/{{ targetLunarInfo.solarYear }})
         </h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Thông tin lịch pháp & phong thủy tham khảo</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Thông tin lịch pháp & phong thủy tham khảo</p>
       </div>
 
-      <div class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <div class="space-y-4 text-[13.5px] sm:text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
         <p>
           Đây là ngày <strong>{{ targetLunarInfo.solarDay }} tháng {{ targetLunarInfo.solarMonth }} năm {{ targetLunarInfo.solarYear }}</strong> dương lịch, 
-          tức ngày <strong>{{ targetLunarInfo.lunarDay }} tháng {{ targetLunarInfo.lunarMonth }}</strong> âm lịch, 
+          tức ngày <strong>{{ targetLunarInfo.lunarDay }} tháng {{ targetLunarInfo.lunarMonth }}</strong> âm lịch (ngày {{ targetLunarInfo.monthName }}), 
           thuộc ngày <strong>{{ targetLunarInfo.dayCanChi }}</strong>, tháng <strong>{{ targetLunarInfo.monthCanChi }}</strong>, năm <strong>{{ targetLunarInfo.yearCanChi }}</strong>. 
           Đây cũng là ngày <strong>{{ targetLunarInfo.dayType.toLowerCase() }}</strong>, 
           <span v-if="targetLunarInfo.isHoangDao">quý bản mệnh nên ưu tiên tiến hành các công việc quan trọng như khởi công, động thổ, ký kết hay cưới hỏi để thu hút cát khí tốt lành.</span>
@@ -329,7 +329,7 @@ useSeoMeta({
           <span v-else>quý bản mệnh có thể tiến hành các công việc thường nhật và giao dịch nhỏ một cách bình hòa và suôn sẻ.</span>
         </p>
 
-        <p v-if="targetLunarInfo.holidayParagraph" class="bg-rose-50 dark:bg-rose-950/30 border-l-4 border-rose-500 p-3 rounded-r-xl text-rose-800 dark:text-rose-300 font-medium">
+        <p v-if="targetLunarInfo.holidayParagraph" class="bg-rose-50 dark:bg-rose-950/30 border-l-4 border-rose-500 p-3.5 rounded-r-xl text-rose-800 dark:text-rose-300 font-medium">
           {{ targetLunarInfo.holidayParagraph }}
         </p>
 
