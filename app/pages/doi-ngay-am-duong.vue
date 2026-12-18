@@ -136,171 +136,143 @@ useSeoMeta({
 
       <!-- Input Panel / Conversion Tool (Right 7 columns) - Displayed first on mobile -->
       <div class="lg:col-span-7 flex flex-col order-1 lg:order-2">
-        <div class="glass-panel rounded-3xl p-5 shadow-lg border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-between space-y-4">
+        <div class="glass-panel rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-between space-y-6">
           
-          <!-- HÀNG 1: Tiêu đề Widget tăng kích thước cỡ chữ -->
-          <div>
-            <h1 class="text-2xl font-black text-slate-900 dark:text-slate-100 leading-tight tracking-wide">Công Cụ Đổi Ngày Âm Dương</h1>
-            <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 leading-relaxed">Chuyển đổi qua lại giữa lịch âm và lịch dương cực kỳ nhanh chóng kèm thông tin chi tiết</p>
+          <!-- Header -->
+          <div class="space-y-1.5">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Công Cụ Đổi Ngày Âm Dương</h1>
+            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Chuyển đổi qua lại giữa lịch âm và lịch dương kèm thông tin chi tiết</p>
           </div>
 
-          <!-- HÀNG 2: Công tắc chuyển đổi (Tăng size phím và khoảng chạm) -->
-          <div class="flex justify-start">
-            <div class="bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 flex gap-1 w-full max-w-sm">
-              <button 
-                @click="isSolarToLunar = true"
-                class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all"
-                :class="isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-              >
-                Dương lịch → Âm lịch
-              </button>
-              <button 
-                @click="isSolarToLunar = false"
-                class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all"
-                :class="!isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-              >
-                Âm lịch → Dương lịch
-              </button>
-            </div>
+          <!-- Mode Switcher (Full-width) -->
+          <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-1 w-full">
+            <button 
+              @click="isSolarToLunar = true"
+              class="py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all"
+              :class="isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+            >
+              Dương lịch → Âm lịch
+            </button>
+            <button 
+              @click="isSolarToLunar = false"
+              class="py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all"
+              :class="!isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+            >
+              Âm lịch → Dương lịch
+            </button>
           </div>
 
-          <!-- HÀNG 3: Đầu vào & Đầu ra căn thẳng hàng dọc, dãn rộng hết cỡ sang bên phải -->
-          <div class="space-y-4">
-            <!-- 3.1: Nhập đầu vào -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 tracking-wider">
-                  Nhập ngày {{ isSolarToLunar ? 'dương lịch' : 'âm lịch' }}
-                </span>
-                
-                <!-- Leap Month Checkbox -->
-                <div v-if="!isSolarToLunar" class="flex items-center gap-1.5">
-                  <input 
-                    type="checkbox" 
-                    id="lunar-leap-chk" 
-                    v-model="lunarLeap" 
-                    class="w-3.5 h-3.5 rounded text-amber-500 focus:ring-amber-500 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700"
-                  />
-                  <label for="lunar-leap-chk" class="text-[11.5px] text-slate-500 dark:text-slate-400 select-none cursor-pointer font-bold">
-                    Tháng nhuận
-                  </label>
-                </div>
-              </div>
+          <!-- Input & Output -->
+          <div class="space-y-5 flex-grow flex flex-col justify-center">
+            <!-- Input Grid -->
+            <div class="space-y-2.5">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                Nhập ngày {{ isSolarToLunar ? 'dương lịch' : 'âm lịch' }}
+              </span>
               
-              <!-- Flex dãn rộng tối đa (max-w-2xl) với các ô kích thước cố định vừa vặn trên mobile -->
-              <div class="flex flex-wrap items-center gap-1.5 sm:gap-3 max-w-2xl w-full">
+              <div class="grid grid-cols-3 gap-3">
                 <!-- Ngày đầu vào -->
-                <div class="flex items-center gap-1">
-                  <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium shrink-0">Ngày</span>
+                <div class="space-y-1">
+                  <label class="text-xs text-slate-500 dark:text-slate-400 font-medium block">Ngày</label>
                   <input 
                     v-if="isSolarToLunar"
                     v-model.number="solarDay" 
                     list="solar-days" 
-                    class="w-10 sm:w-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-1 sm:px-2 py-1 text-sm sm:text-base font-extrabold text-center text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500" 
+                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-base sm:text-lg font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all" 
                   />
                   <input 
                     v-else
                     v-model.number="lunarDay" 
                     list="lunar-days" 
-                    class="w-10 sm:w-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-1 sm:px-2 py-1 text-sm sm:text-base font-extrabold text-center text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500" 
+                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-base sm:text-lg font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all" 
                   />
                 </div>
 
                 <!-- Tháng đầu vào -->
-                <div class="flex items-center gap-1">
-                  <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium shrink-0">Tháng</span>
+                <div class="space-y-1">
+                  <label class="text-xs text-slate-500 dark:text-slate-400 font-medium block">Tháng</label>
                   <input 
                     v-if="isSolarToLunar"
                     v-model.number="solarMonth" 
                     list="solar-months" 
-                    class="w-10 sm:w-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-1 sm:px-2 py-1 text-sm sm:text-base font-extrabold text-center text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500" 
+                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-base sm:text-lg font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all" 
                   />
                   <input 
                     v-else
                     v-model.number="lunarMonth" 
                     list="lunar-months" 
-                    class="w-10 sm:w-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-1 sm:px-2 py-1 text-sm sm:text-base font-extrabold text-center text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500" 
+                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-base sm:text-lg font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all" 
                   />
                 </div>
 
                 <!-- Năm đầu vào -->
-                <div class="flex items-center gap-1">
-                  <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium shrink-0">Năm</span>
+                <div class="space-y-1">
+                  <label class="text-xs text-slate-500 dark:text-slate-400 font-medium block">Năm</label>
                   <input 
                     v-if="isSolarToLunar"
                     v-model.number="solarYear" 
                     list="solar-years" 
-                    class="w-16 sm:w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-1 sm:px-2 py-1 text-sm sm:text-base font-extrabold text-center text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500" 
+                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-base sm:text-lg font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all" 
                   />
                   <input 
                     v-else
                     v-model.number="lunarYear" 
                     list="lunar-years" 
-                    class="w-16 sm:w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-1 sm:px-2 py-1 text-sm sm:text-base font-extrabold text-center text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500" 
+                    class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-base sm:text-lg font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all" 
                   />
                 </div>
               </div>
+
+              <!-- Leap Month Checkbox (Inline below inputs) -->
+              <div v-if="!isSolarToLunar" class="flex items-center gap-2 pt-1">
+                <input 
+                  type="checkbox" 
+                  id="lunar-leap-chk" 
+                  v-model="lunarLeap" 
+                  class="w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 cursor-pointer"
+                />
+                <label for="lunar-leap-chk" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 select-none cursor-pointer font-medium">
+                  Tháng nhuận
+                </label>
+              </div>
             </div>
 
-            <!-- 3.2: Kết quả đầu ra dãn rộng thẳng hàng dọc -->
-            <div class="space-y-2 pt-2">
-              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 tracking-wider block">
-                Kết quả {{ isSolarToLunar ? 'âm lịch' : 'dương lịch' }}
-              </span>
-              
-              <div v-if="conversionResult.success" class="flex items-center gap-2 sm:gap-3 flex-wrap">
-                <!-- Flex kết quả tương đương các ô nhập -->
-                <div class="flex items-center gap-1.5 sm:gap-3 max-w-2xl w-full">
-                  <!-- Ngày đầu ra -->
-                  <div class="flex items-center gap-1">
-                    <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium shrink-0">Ngày</span>
-                    <input 
-                      readonly 
-                      :value="String(conversionResult.outDay).padStart(2, '0')"
-                      class="w-10 sm:w-12 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-1 sm:px-2 py-1 text-sm sm:text-base font-black text-center text-amber-600 dark:text-amber-500 focus:outline-none cursor-default"
-                    />
-                  </div>
-
-                  <!-- Tháng đầu ra -->
-                  <div class="flex items-center gap-1">
-                    <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium shrink-0">Tháng</span>
-                    <input 
-                      readonly 
-                      :value="String(conversionResult.outMonth).padStart(2, '0')"
-                      class="w-10 sm:w-12 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-1 sm:px-2 py-1 text-sm sm:text-base font-black text-center text-amber-600 dark:text-amber-500 focus:outline-none cursor-default"
-                    />
-                  </div>
-
-                  <!-- Năm đầu ra -->
-                  <div class="flex items-center gap-1">
-                    <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium shrink-0">Năm</span>
-                    <input 
-                      readonly 
-                      :value="conversionResult.outYear"
-                      class="w-16 sm:w-20 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-1 sm:px-2 py-1 text-sm sm:text-base font-black text-center text-amber-600 dark:text-amber-500 focus:outline-none cursor-default"
-                    />
-                  </div>
-
-                  <!-- Nhãn tháng nhuận -->
-                  <span v-if="conversionResult.isLeap" class="bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-400 text-[10px] font-bold px-1.5 py-0.5 rounded ml-1">
-                    Nhuận
-                  </span>
-                </div>
+            <!-- Output Result Card -->
+            <div class="rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider">
+                  Kết quả {{ isSolarToLunar ? 'âm lịch' : 'dương lịch' }}
+                </span>
+                <span v-if="conversionResult.success && conversionResult.isLeap" class="bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold px-2 py-0.5 rounded-md">
+                  Tháng nhuận
+                </span>
               </div>
-              <div class="text-red-500 text-sm font-semibold" v-else>
+              
+              <div v-if="conversionResult.success && targetLunarInfo" class="space-y-2">
+                <div class="grid grid-cols-3 gap-3 text-center">
+                  <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl py-2.5 px-2 border border-amber-200/50 dark:border-amber-800/30">
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Ngày</span>
+                    <span class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">{{ String(conversionResult.outDay).padStart(2, '0') }}</span>
+                  </div>
+                  <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl py-2.5 px-2 border border-amber-200/50 dark:border-amber-800/30">
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Tháng</span>
+                    <span class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">{{ String(conversionResult.outMonth).padStart(2, '0') }}</span>
+                  </div>
+                  <div class="bg-white/80 dark:bg-slate-900/70 rounded-xl py-2.5 px-2 border border-amber-200/50 dark:border-amber-800/30">
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Năm</span>
+                    <span class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">{{ conversionResult.outYear }}</span>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 text-center pt-1 font-medium">
+                  Ngày <strong class="text-slate-900 dark:text-slate-100">{{ targetLunarInfo.dayCanChi }}</strong> ·
+                  Tháng <strong class="text-slate-900 dark:text-slate-100">{{ targetLunarInfo.monthCanChi }}</strong> ·
+                  Năm <strong class="text-slate-900 dark:text-slate-100">{{ targetLunarInfo.yearCanChi }}</strong>
+                </p>
+              </div>
+              <div v-else class="text-rose-600 dark:text-rose-400 text-sm font-semibold py-2">
                 {{ conversionResult.msg }}
               </div>
             </div>
-          </div>
-
-          <!-- Nút hành động -->
-          <div v-if="conversionResult.success" class="pt-1.5">
-            <NuxtLink 
-              :to="`/ngay/${conversionResult.formattedDate}`" 
-              class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 hover:text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition-all shadow-md shadow-amber-500/10 text-center block"
-            >
-              Xem Luận Giải Lịch Ngày Chi Tiết
-            </NuxtLink>
           </div>
         </div>
       </div>
