@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 /* Light Mode Base */
+:root {
+  accent-color: #f59e0b;
+}
+
 body {
   background-color: #ffffff;
   color: #0f172a;
@@ -85,6 +89,19 @@ body {
 }
 .dark .custom-select {
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E") !important;
+}
+.custom-select option:checked {
+  background-color: #fef3c7;
+  color: #b45309;
+  font-weight: 700;
+}
+.dark .custom-select option {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+.dark .custom-select option:checked {
+  background-color: #78350f;
+  color: #fde68a;
 }
 
 /* Make standard calendar indicator overlay clickable but invisible */

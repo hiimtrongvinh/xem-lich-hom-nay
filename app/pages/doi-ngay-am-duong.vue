@@ -177,18 +177,26 @@ useSeoMeta({
             <div class="space-y-8 pt-1">
             <!-- Input Section -->
             <div class="space-y-3">
-              <div class="flex items-center gap-4 flex-wrap">
+              <div class="flex items-center justify-between gap-4">
                 <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
                   Nhập ngày {{ isSolarToLunar ? 'dương lịch' : 'âm lịch' }}
                 </h2>
-                <label v-if="!isSolarToLunar" for="lunar-leap-chk" class="inline-flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300 select-none cursor-pointer font-medium">
+                <label v-if="!isSolarToLunar" for="lunar-leap-chk" class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 select-none cursor-pointer font-medium">
                   <input 
                     type="checkbox" 
                     id="lunar-leap-chk" 
                     v-model="lunarLeap" 
-                    class="w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 cursor-pointer"
+                    class="sr-only"
                   />
-                  Tháng nhuận
+                  <span
+                    class="w-5 h-5 rounded-md border flex items-center justify-center transition-all"
+                    :class="lunarLeap ? 'bg-amber-500 border-amber-500 text-white shadow-sm' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'"
+                  >
+                    <svg v-if="lunarLeap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5">
+                      <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <span>Tháng nhuận</span>
                 </label>
               </div>
               
@@ -199,14 +207,14 @@ useSeoMeta({
                   <select 
                     v-if="isSolarToLunar"
                     v-model.number="solarDay" 
-                    class="custom-select w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-20 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="d in solarDayOptions" :key="d" :value="d">{{ String(d).padStart(2, '0') }}</option>
                   </select>
                   <select 
                     v-else
                     v-model.number="lunarDay" 
-                    class="custom-select w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-20 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="d in lunarDayOptions" :key="d" :value="d">{{ String(d).padStart(2, '0') }}</option>
                   </select>
@@ -218,14 +226,14 @@ useSeoMeta({
                   <select 
                     v-if="isSolarToLunar"
                     v-model.number="solarMonth" 
-                    class="custom-select w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-20 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="m in monthOptions" :key="m" :value="m">{{ String(m).padStart(2, '0') }}</option>
                   </select>
                   <select 
                     v-else
                     v-model.number="lunarMonth" 
-                    class="custom-select w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-20 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="m in monthOptions" :key="m" :value="m">{{ String(m).padStart(2, '0') }}</option>
                   </select>
@@ -237,14 +245,14 @@ useSeoMeta({
                   <select 
                     v-if="isSolarToLunar"
                     v-model.number="solarYear" 
-                    class="custom-select w-24 sm:w-28 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-24 sm:w-28 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}</option>
                   </select>
                   <select 
                     v-else
                     v-model.number="lunarYear" 
-                    class="custom-select w-24 sm:w-28 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-24 sm:w-28 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}</option>
                   </select>
@@ -254,11 +262,11 @@ useSeoMeta({
 
             <!-- Output Section (Unified style matching Input) -->
             <div class="space-y-3">
-              <div class="flex items-center gap-3">
+              <div class="flex items-center justify-between gap-3">
                 <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
                   Kết quả {{ isSolarToLunar ? 'âm lịch' : 'dương lịch' }}
                 </h2>
-                <span v-if="conversionResult.success && conversionResult.isLeap" class="bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold px-2.5 py-0.5 rounded-md">
+                <span v-if="conversionResult.success && conversionResult.isLeap" class="bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold px-2.5 py-1 rounded-lg">
                   Tháng nhuận
                 </span>
               </div>
