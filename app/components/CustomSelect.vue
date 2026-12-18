@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps({
   modelValue: {
@@ -24,6 +24,7 @@ const emit = defineEmits(['update:modelValue', 'change'])
 
 const isOpen = ref(false)
 const containerRef = ref(null)
+const menuRef = ref(null)
 
 const normalizedOptions = computed(() => {
   return props.options.map((opt) => {
@@ -39,8 +40,16 @@ const selectedLabel = computed(() => {
   return found ? found.label : String(props.modelValue)
 })
 
-function toggle() {
+async function toggle() {
   isOpen.value = !isOpen.value
+  if (isOpen.value) {
+    await nextTick()
+    const menu = menuRef.value
+    const selectedEl = menu?.querySelector('[data-selected="true"]')
+    if (menu && selectedEl) {
+      menu.scrollTop = selectedEl.offsetTop - (menu.clientHeight - selectedEl.offsetHeight) / 2
+    }
+  }
 }
 
 function selectOption(value) {
@@ -99,12 +108,14 @@ onUnmounted(() => {
 
     <div
       v-if="isOpen"
+      ref="menuRef"
       class="absolute left-0 right-0 mt-1.5 z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg max-h-56 overflow-y-auto py-1"
     >
       <button
         v-for="opt in normalizedOptions"
         :key="opt.value"
         type="button"
+        :data-selected="opt.value === modelValue ? 'true' : undefined"
         @click="selectOption(opt.value)"
         :class="[
           'w-full px-2.5 py-1.5 text-sm transition-colors text-center block',
