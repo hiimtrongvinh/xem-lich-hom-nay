@@ -192,59 +192,59 @@ useSeoMeta({
                 </label>
               </div>
               
-              <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+              <div class="flex flex-wrap items-center gap-x-5 sm:gap-x-8 gap-y-3">
                 <!-- Ngày đầu vào -->
-                <div class="flex items-center gap-2">
-                  <span class="text-sm text-slate-600 dark:text-slate-400 font-medium shrink-0">Ngày</span>
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Ngày</span>
                   <select 
                     v-if="isSolarToLunar"
                     v-model.number="solarDay" 
-                    class="custom-select w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 sm:px-3 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="d in solarDayOptions" :key="d" :value="d">{{ String(d).padStart(2, '0') }}</option>
                   </select>
                   <select 
                     v-else
                     v-model.number="lunarDay" 
-                    class="custom-select w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 sm:px-3 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="d in lunarDayOptions" :key="d" :value="d">{{ String(d).padStart(2, '0') }}</option>
                   </select>
                 </div>
 
                 <!-- Tháng đầu vào -->
-                <div class="flex items-center gap-2">
-                  <span class="text-sm text-slate-600 dark:text-slate-400 font-medium shrink-0">Tháng</span>
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Tháng</span>
                   <select 
                     v-if="isSolarToLunar"
                     v-model.number="solarMonth" 
-                    class="custom-select w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 sm:px-3 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="m in monthOptions" :key="m" :value="m">{{ String(m).padStart(2, '0') }}</option>
                   </select>
                   <select 
                     v-else
                     v-model.number="lunarMonth" 
-                    class="custom-select w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 sm:px-3 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="m in monthOptions" :key="m" :value="m">{{ String(m).padStart(2, '0') }}</option>
                   </select>
                 </div>
 
                 <!-- Năm đầu vào -->
-                <div class="flex items-center gap-2">
-                  <span class="text-sm text-slate-600 dark:text-slate-400 font-medium shrink-0">Năm</span>
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Năm</span>
                   <select 
                     v-if="isSolarToLunar"
                     v-model.number="solarYear" 
-                    class="custom-select w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 sm:px-3 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-24 sm:w-28 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}</option>
                   </select>
                   <select 
                     v-else
                     v-model.number="lunarYear" 
-                    class="custom-select w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 sm:px-3 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
+                    class="custom-select w-24 sm:w-28 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-base font-bold text-center text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition-all cursor-pointer"
                   >
                     <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}</option>
                   </select>
@@ -263,27 +263,27 @@ useSeoMeta({
                 </span>
               </div>
               
-              <div v-if="conversionResult.success" class="grid grid-cols-3 gap-2.5 sm:gap-4">
+              <div v-if="conversionResult.success" class="flex flex-wrap items-center gap-x-5 sm:gap-x-8 gap-y-3">
                 <!-- Ngày đầu ra -->
-                <div class="flex items-center gap-2">
-                  <span class="text-sm text-slate-600 dark:text-slate-400 font-medium shrink-0">Ngày</span>
-                  <div class="w-full bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-3 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Ngày</span>
+                  <div class="w-20 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
                     {{ String(conversionResult.outDay).padStart(2, '0') }}
                   </div>
                 </div>
 
                 <!-- Tháng đầu ra -->
-                <div class="flex items-center gap-2">
-                  <span class="text-sm text-slate-600 dark:text-slate-400 font-medium shrink-0">Tháng</span>
-                  <div class="w-full bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-3 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Tháng</span>
+                  <div class="w-20 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
                     {{ String(conversionResult.outMonth).padStart(2, '0') }}
                   </div>
                 </div>
 
                 <!-- Năm đầu ra -->
-                <div class="flex items-center gap-2">
-                  <span class="text-sm text-slate-600 dark:text-slate-400 font-medium shrink-0">Năm</span>
-                  <div class="w-full bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-3 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Năm</span>
+                  <div class="w-24 sm:w-28 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
                     {{ conversionResult.outYear }}
                   </div>
                 </div>
