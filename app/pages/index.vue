@@ -156,10 +156,14 @@ const countdowns = computed(() => {
     }
     const timeDiff = solarDate.getTime() - today.getTime()
     const daysLeft = Math.ceil(timeDiff / (1000 * 3600 * 24))
+    const y = solarDate.getFullYear()
+    const m = String(solarDate.getMonth() + 1).padStart(2, '0')
+    const d = String(solarDate.getDate()).padStart(2, '0')
     results.push({
       name: evt.name,
       daysLeft,
-      solarStr: `${solarDate.getDate()}/${solarDate.getMonth() + 1}/${solarDate.getFullYear()}`
+      solarStr: `${solarDate.getDate()}/${solarDate.getMonth() + 1}/${y}`,
+      url: `/ngay/${y}-${m}-${d}`
     })
   })
 
@@ -171,15 +175,25 @@ const countdowns = computed(() => {
     }
     const timeDiff = solarDate.getTime() - today.getTime()
     const daysLeft = Math.ceil(timeDiff / (1000 * 3600 * 24))
+    const y = solarDate.getFullYear()
+    const m = String(solarDate.getMonth() + 1).padStart(2, '0')
+    const d = String(solarDate.getDate()).padStart(2, '0')
     results.push({
       name: evt.name,
       daysLeft,
-      solarStr: `${solarDate.getDate()}/${solarDate.getMonth() + 1}/${solarDate.getFullYear()}`
+      solarStr: `${solarDate.getDate()}/${solarDate.getMonth() + 1}/${y}`,
+      url: `/ngay/${y}-${m}-${d}`
     })
   })
   
   return results.sort((a, b) => a.daysLeft - b.daysLeft)
 })
+
+function scrollToTop() {
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
 
 function getSolarDateForLunar(lDay, lMonth, sYear) {
   const solar = convertLunar2Solar(lDay, lMonth, sYear, 0)
@@ -404,16 +418,18 @@ useSeoMeta({
       </h3>
       
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div 
+        <NuxtLink 
           v-for="evt in countdowns.slice(0, 4)" 
           :key="evt.name" 
-          class="glass-panel glass-panel-hover rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[144px]"
+          :to="evt.url"
+          @click="scrollToTop"
+          class="glass-panel glass-panel-hover rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[144px] cursor-pointer group"
         >
           <div class="space-y-1.5">
             <span class="text-xs text-slate-500 dark:text-slate-400 block">
               {{ evt.solarStr }}
             </span>
-            <h4 class="font-bold text-sm sm:text-[15px] text-slate-900 dark:text-slate-100 leading-snug line-clamp-2">
+            <h4 class="font-bold text-sm sm:text-[15px] text-slate-900 dark:text-slate-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug line-clamp-2">
               {{ evt.name }}
             </h4>
           </div>
@@ -422,7 +438,7 @@ useSeoMeta({
             <span class="text-2xl font-extrabold text-amber-600 dark:text-amber-500 leading-none tabular-nums">{{ evt.daysLeft }}</span>
             <span>ngày</span>
           </div>
-        </div>
+        </NuxtLink>
       </div>
     </div>
   </div>
