@@ -237,34 +237,34 @@ useSeoMeta({
     <!-- SECTION 3: Widget đổi ngày âm dương nhanh -->
     <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-6">
       
-      <!-- HÀNG TRÊN: Tiêu đề | Chế độ + nút đảo chiều | Nút Chi tiết -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+      <!-- HÀNG TRÊN: Tiêu đề (trái) | Chế độ + nút đảo chiều (chính giữa) | Nút Chi tiết (phải) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-3">
+        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 md:justify-self-start">
           Đổi ngày âm dương nhanh
         </h3>
         
-        <!-- Chuyển đổi 2 chiều: Dương lịch ⇄ Âm lịch -->
-        <div class="flex items-center gap-2.5 self-start md:self-auto">
-          <span class="text-sm font-bold text-slate-800 dark:text-slate-200 min-w-[70px] text-right">
+        <!-- Chuyển đổi 2 chiều: Dương lịch ⇄ Âm lịch (nằm chính giữa) -->
+        <div class="flex items-center justify-center gap-3 md:justify-self-center">
+          <span class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">
             {{ isSolarToLunar ? 'Dương lịch' : 'Âm lịch' }}
           </span>
           <button
             type="button"
             @click="isSolarToLunar = !isSolarToLunar"
             title="Đảo chiều chuyển đổi"
-            class="w-9 h-9 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-400 border border-amber-500/30 flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+            class="w-9 h-9 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-400 border border-amber-500/30 flex items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0"
           >
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
             </svg>
           </button>
-          <span class="text-sm font-bold text-amber-600 dark:text-amber-400 min-w-[70px]">
+          <span class="text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">
             {{ isSolarToLunar ? 'Âm lịch' : 'Dương lịch' }}
           </span>
         </div>
 
         <!-- Nút Xem Chi Tiết -->
-        <div class="shrink-0">
+        <div class="md:justify-self-end">
           <NuxtLink 
             v-if="convResult.success"
             :to="convResult.url" 
@@ -275,82 +275,76 @@ useSeoMeta({
         </div>
       </div>
 
-      <!-- HÀNG DƯỚI: 2 cột Input và Output -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
+      <!-- HÀNG DƯỚI: Input (trái) | Mũi tên mờ (chính giữa) | Output (phải) -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-4 lg:gap-6">
         
         <!-- Cột 1: Input -->
-        <div class="space-y-2.5">
-          <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 block">
-            Nhập ngày {{ isSolarToLunar ? 'dương lịch' : 'âm lịch' }}
-          </span>
-          <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
-            <!-- Ngày -->
-            <div class="flex items-center gap-2">
-              <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Ngày</span>
-              <CustomSelect
-                v-model="convDay"
-                :options="convDayOptions"
-                button-class="w-20 px-2.5 py-2 text-base font-bold"
-              />
-            </div>
-            <!-- Tháng -->
-            <div class="flex items-center gap-2">
-              <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Tháng</span>
-              <CustomSelect
-                v-model="convMonth"
-                :options="monthOptions"
-                button-class="w-20 px-2.5 py-2 text-base font-bold"
-              />
-            </div>
-            <!-- Năm -->
-            <div class="flex items-center gap-2">
-              <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Năm</span>
-              <CustomSelect
-                v-model="convYear"
-                :options="yearOptions"
-                button-class="w-24 sm:w-28 px-2.5 py-2 text-base font-bold"
-              />
-            </div>
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 sm:gap-x-5 gap-y-2.5">
+          <!-- Ngày -->
+          <div class="flex items-center gap-2">
+            <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Ngày</span>
+            <CustomSelect
+              v-model="convDay"
+              :options="convDayOptions"
+              button-class="w-[74px] px-2.5 py-2 text-base font-bold"
+            />
+          </div>
+          <!-- Tháng -->
+          <div class="flex items-center gap-2">
+            <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Tháng</span>
+            <CustomSelect
+              v-model="convMonth"
+              :options="monthOptions"
+              button-class="w-[74px] px-2.5 py-2 text-base font-bold"
+            />
+          </div>
+          <!-- Năm -->
+          <div class="flex items-center gap-2">
+            <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Năm</span>
+            <CustomSelect
+              v-model="convYear"
+              :options="yearOptions"
+              button-class="w-24 px-2.5 py-2 text-base font-bold"
+            />
           </div>
         </div>
 
-        <!-- Cột 2: Output -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">
-              Kết quả {{ isSolarToLunar ? 'âm lịch' : 'dương lịch' }}
-            </span>
-            <span v-if="convResult.success && convResult.isLeap" class="text-xs bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold px-2.5 py-0.5 rounded-lg">
-              Tháng nhuận
-            </span>
-          </div>
+        <!-- Mũi tên mờ ở chính giữa -->
+        <div class="hidden lg:flex items-center justify-center text-slate-300 dark:text-slate-700">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </div>
 
-          <div v-if="convResult.success" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
-            <!-- Ngày -->
-            <div class="flex items-center gap-2">
-              <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Ngày</span>
-              <div class="w-20 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
-                {{ String(convResult.outDay).padStart(2, '0') }}
-              </div>
-            </div>
-            <!-- Tháng -->
-            <div class="flex items-center gap-2">
-              <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Tháng</span>
-              <div class="w-20 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
-                {{ String(convResult.outMonth).padStart(2, '0') }}
-              </div>
-            </div>
-            <!-- Năm -->
-            <div class="flex items-center gap-2">
-              <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Năm</span>
-              <div class="w-24 sm:w-28 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
-                {{ convResult.outYear }}
-              </div>
+        <!-- Cột 2: Output -->
+        <div v-if="convResult.success" class="flex flex-wrap items-center justify-center lg:justify-end gap-x-4 sm:gap-x-5 gap-y-2.5">
+          <!-- Ngày -->
+          <div class="flex items-center gap-2">
+            <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Ngày</span>
+            <div class="w-[74px] bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+              {{ String(convResult.outDay).padStart(2, '0') }}
             </div>
           </div>
-          <div v-else class="text-sm font-bold text-rose-500 py-2">
-            {{ convResult.msg }}
+          <!-- Tháng -->
+          <div class="flex items-center gap-2">
+            <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Tháng</span>
+            <div class="w-[74px] bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+              {{ String(convResult.outMonth).padStart(2, '0') }}
+            </div>
           </div>
+          <!-- Năm -->
+          <div class="flex items-center gap-2">
+            <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Năm</span>
+            <div class="w-24 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+              {{ convResult.outYear }}
+            </div>
+          </div>
+          <span v-if="convResult.isLeap" class="text-xs bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold px-2.5 py-1 rounded-lg">
+            Nhuận
+          </span>
+        </div>
+        <div v-else class="text-sm font-bold text-rose-500 text-center lg:text-right py-2">
+          {{ convResult.msg }}
         </div>
       </div>
     </div>
