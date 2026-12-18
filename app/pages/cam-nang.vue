@@ -61,7 +61,7 @@ useSeoMeta({
           </p>
         </div>
 
-        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
+        <div class="pt-2 flex items-center justify-between text-xs">
           <span class="text-slate-400 dark:text-slate-500">Người đăng: Ban Biên Tập</span>
           <button class="text-amber-600 font-semibold hover:underline flex items-center gap-1">
             Đọc bài viết

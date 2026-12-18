@@ -118,11 +118,10 @@ useSeoMeta({
       
       <!-- Left Column (Col-span-5) - Tabbed Day Summary to prevent scrolling -->
       <div class="lg:col-span-5 flex flex-col order-2 lg:order-1">
-        <div class="glass-panel rounded-3xl p-5 border border-slate-200 dark:border-slate-800 h-full flex flex-col lg:min-h-[440px]">
+        <div class="glass-panel rounded-2xl p-5 border border-slate-200 dark:border-slate-800 h-full flex flex-col lg:min-h-[440px]">
           <!-- Title -->
-          <div class="border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
-            <h3 class="text-base font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-              <span class="w-1.5 h-5 bg-amber-500 rounded-full"></span>
+          <div class="mb-4">
+            <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               Tổng quan tháng {{ monthData.month }}/{{ monthData.year }}
             </h3>
           </div>

@@ -60,56 +60,54 @@ const isDateToday = computed(() => {
         </div>
       </div>
 
-      <!-- 3. Âm lịch (ngày/tháng) | Tiết khí -->
-      <div class="flex items-center justify-between text-base py-3 border-b border-slate-100 dark:border-slate-800">
-        <div class="flex items-center gap-2">
-          <span class="text-slate-500 dark:text-slate-400 font-semibold text-[13px] sm:text-sm">Lịch Âm:</span>
-          <span class="text-amber-700 dark:text-amber-400 font-extrabold text-lg">
-            {{ info.lunarDay }}/{{ info.lunarMonth }}{{ info.isLeap ? ' (Nhuận)' : '' }}
-          </span>
+      <!-- 2. Khu vực Âm lịch: Ngày/tháng âm, Tiết khí, Can chi -->
+      <div class="space-y-3 py-1 pb-4 border-b border-slate-200 dark:border-slate-700">
+        <!-- Âm lịch & Tiết khí -->
+        <div class="flex items-center justify-between text-base">
+          <div class="flex items-center gap-2">
+            <span class="text-slate-500 dark:text-slate-400 font-semibold text-[13px] sm:text-sm">Lịch Âm:</span>
+            <span class="text-amber-700 dark:text-amber-400 font-extrabold text-lg">
+              {{ info.lunarDay }}/{{ info.lunarMonth }}{{ info.isLeap ? ' (Nhuận)' : '' }}
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-slate-500 dark:text-slate-400 font-semibold text-[13px] sm:text-sm">Tiết khí:</span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-extrabold text-base">
+              {{ info.tietKhi }}
+            </span>
+          </div>
         </div>
-        <div class="h-5 w-px bg-slate-200 dark:bg-slate-700"></div>
-        <div class="flex items-center gap-2">
-          <span class="text-slate-500 dark:text-slate-400 font-semibold text-[13px] sm:text-sm">Tiết khí:</span>
-          <span class="text-emerald-600 dark:text-emerald-400 font-extrabold text-base">
-            {{ info.tietKhi }}
-          </span>
-        </div>
-      </div>
 
-      <!-- 4. Can chi ngày | tháng | năm — Mobile -->
-      <div class="sm:hidden grid grid-cols-3 py-3.5 border-b border-slate-100 dark:border-slate-800 text-center relative gap-x-2">
-        <div class="flex flex-col items-center">
-          <span class="text-slate-400 font-bold text-[13px]">Ngày</span>
-          <span class="text-amber-700 dark:text-amber-400 font-extrabold text-base mt-1 whitespace-nowrap">{{ info.dayCanChi }}</span>
+        <!-- Can chi ngày / tháng / năm — Mobile -->
+        <div class="sm:hidden grid grid-cols-3 pt-1 text-center gap-x-2">
+          <div class="flex flex-col items-center">
+            <span class="text-slate-400 font-bold text-[13px]">Ngày</span>
+            <span class="text-amber-700 dark:text-amber-400 font-extrabold text-base mt-1 whitespace-nowrap">{{ info.dayCanChi }}</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="text-slate-400 font-bold text-[13px]">Tháng</span>
+            <span class="text-slate-700 dark:text-slate-200 font-extrabold text-base mt-1 whitespace-nowrap">{{ info.monthCanChi }}</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="text-slate-400 font-bold text-[13px]">Năm</span>
+            <span class="text-slate-700 dark:text-slate-200 font-extrabold text-base mt-1 whitespace-nowrap">{{ info.yearCanChi }}</span>
+          </div>
         </div>
-        <div class="absolute left-1/3 top-1/2 -translate-y-1/2 h-7 w-px bg-slate-200 dark:bg-slate-700"></div>
-        <div class="flex flex-col items-center">
-          <span class="text-slate-400 font-bold text-[13px]">Tháng</span>
-          <span class="text-slate-700 dark:text-slate-200 font-extrabold text-base mt-1 whitespace-nowrap">{{ info.monthCanChi }}</span>
-        </div>
-        <div class="absolute left-2/3 top-1/2 -translate-y-1/2 h-7 w-px bg-slate-200 dark:bg-slate-700"></div>
-        <div class="flex flex-col items-center">
-          <span class="text-slate-400 font-bold text-[13px]">Năm</span>
-          <span class="text-slate-700 dark:text-slate-200 font-extrabold text-base mt-1 whitespace-nowrap">{{ info.yearCanChi }}</span>
-        </div>
-      </div>
 
-      <!-- Desktop/Tablet Layout -->
-      <div class="hidden sm:flex items-center justify-between py-3.5 border-b border-slate-100 dark:border-slate-800 gap-2">
-        <div class="flex items-center gap-1.5">
-          <span class="text-slate-500 dark:text-slate-400 font-bold text-[13px]">Ngày:</span>
-          <span class="text-amber-700 dark:text-amber-400 font-extrabold text-[13px] md:text-sm lg:text-base whitespace-nowrap">{{ info.dayCanChi }}</span>
-        </div>
-        <div class="h-4 w-px bg-slate-200 dark:bg-slate-700"></div>
-        <div class="flex items-center gap-1.5">
-          <span class="text-slate-500 dark:text-slate-400 font-bold text-[13px]">Tháng:</span>
-          <span class="text-slate-700 dark:text-slate-200 font-extrabold text-[13px] md:text-sm lg:text-base whitespace-nowrap">{{ info.monthCanChi }}</span>
-        </div>
-        <div class="h-4 w-px bg-slate-200 dark:bg-slate-700"></div>
-        <div class="flex items-center gap-1.5">
-          <span class="text-slate-500 dark:text-slate-400 font-bold text-[13px]">Năm:</span>
-          <span class="text-slate-700 dark:text-slate-200 font-extrabold text-[13px] md:text-sm lg:text-base whitespace-nowrap">{{ info.yearCanChi }}</span>
+        <!-- Can chi — Desktop/Tablet Layout -->
+        <div class="hidden sm:flex items-center justify-between pt-1 gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-500 dark:text-slate-400 font-bold text-[13px]">Ngày:</span>
+            <span class="text-amber-700 dark:text-amber-400 font-extrabold text-[13px] md:text-sm lg:text-base whitespace-nowrap">{{ info.dayCanChi }}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-500 dark:text-slate-400 font-bold text-[13px]">Tháng:</span>
+            <span class="text-slate-700 dark:text-slate-200 font-extrabold text-[13px] md:text-sm lg:text-base whitespace-nowrap">{{ info.monthCanChi }}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-500 dark:text-slate-400 font-bold text-[13px]">Năm:</span>
+            <span class="text-slate-700 dark:text-slate-200 font-extrabold text-[13px] md:text-sm lg:text-base whitespace-nowrap">{{ info.yearCanChi }}</span>
+          </div>
         </div>
       </div>
 

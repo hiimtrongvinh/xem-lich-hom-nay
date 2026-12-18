@@ -237,7 +237,7 @@ useSeoMeta({
             </div>
 
             <!-- 3.2: Kết quả đầu ra dãn rộng thẳng hàng dọc -->
-            <div class="space-y-2 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+            <div class="space-y-2 pt-2">
               <span class="text-xs font-bold text-slate-500 dark:text-slate-400 tracking-wider block">
                 Kết quả {{ isSolarToLunar ? 'âm lịch' : 'dương lịch' }}
               </span>
@@ -301,13 +301,12 @@ useSeoMeta({
     </div>
 
     <!-- Detailed Interpretation Section -->
-    <div v-if="targetLunarInfo && conversionResult.success" class="glass-panel rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
-      <div class="border-b border-slate-200 dark:border-slate-800 pb-2">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <span class="w-1.5 h-5 bg-amber-500 rounded-full"></span>
+    <div v-if="targetLunarInfo && conversionResult.success" class="glass-panel rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 space-y-4">
+      <div>
+        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Luận giải ngày đã chuyển đổi ({{ targetLunarInfo.solarDay }}/{{ targetLunarInfo.solarMonth }}/{{ targetLunarInfo.solarYear }})
         </h3>
-        <p class="text-[11px] text-slate-400 dark:text-slate-500">Nội dung chi tiết luận đoán phong thủy ngày âm dương</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Thông tin lịch pháp & phong thủy tham khảo</p>
       </div>
 
       <div class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">

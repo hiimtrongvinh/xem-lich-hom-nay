@@ -127,7 +127,7 @@ function isSpecialLunarDay(day) {
 <template>
   <div class="glass-panel rounded-3xl p-6 shadow-xl border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-between">
     <!-- Header Navigation -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 pb-6 border-b border-slate-200 dark:border-slate-700">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
       
       <!-- Mobile Helper: Prev + Next buttons -->
       <div class="flex items-center justify-between gap-2 w-full sm:w-auto order-2 sm:order-none">
@@ -256,7 +256,7 @@ function isSpecialLunarDay(day) {
     </div>
 
     <!-- Calendar Legend -->
-    <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-semibold shrink-0">
+    <div class="mt-4 pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-semibold shrink-0">
       <div class="flex items-center gap-1">
         <span class="w-2 h-2 rounded-full bg-red-500"></span>
         <span>Hôm nay</span>

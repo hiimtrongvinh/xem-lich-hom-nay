@@ -68,13 +68,17 @@ const currentMonthRoute = computed(() => {
         ]"
       >
         <!-- Logo (Centered on mobile, left-aligned on desktop) -->
-        <NuxtLink to="/" class="flex items-center gap-3 mx-auto md:mx-0">
-          <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-red-650 flex items-center justify-center shadow-md shrink-0">
-            <span class="font-bold text-lg text-white">L</span>
+        <NuxtLink to="/" class="flex items-center gap-3 mx-auto md:mx-0 group">
+          <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-md shadow-amber-500/20 shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-5 h-5 text-white" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="3" />
+              <path d="M8 2v4M16 2v4M3 9h18" />
+              <path d="M13.5 12.5a3 3 0 0 0 2.5 4.5 3.2 3.2 0 1 1-2.5-4.5Z" fill="currentColor" stroke="none" />
+            </svg>
           </span>
           <div class="text-left">
-            <h1 class="font-bold text-base sm:text-lg leading-tight text-amber-600">Xem lịch hôm nay</h1>
-            <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">Xem lịch âm dương hôm nay</p>
+            <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight text-slate-900 dark:text-slate-100">Xem lịch hôm nay</h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Lịch vạn niên &amp; Âm dương</p>
           </div>
         </NuxtLink>
 
@@ -168,18 +172,22 @@ const currentMonthRoute = computed(() => {
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
-      <p class="font-medium text-slate-700 dark:text-slate-300">
-      © 2026 Xem Lịch Hôm Nay. 
-      <span class="text-slate-500 font-normal">| Phát triển bởi 
-        <a href="https://github.com/hiimtrongvinh/" target="_blank" rel="noopener noreferrer" class="text-amber-600 hover:underline font-semibold">@hiimtrongvinh</a>
-      </span>
-    </p>
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-6 sm:py-8 px-4 sm:px-6 text-center text-sm text-slate-500 dark:text-slate-400">
+      <div class="max-w-7xl mx-auto space-y-2.5">
+        <p class="font-medium text-slate-700 dark:text-slate-300 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-xs sm:text-sm">
+          <span>© 2026 Xem Lịch Hôm Nay</span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-700">·</span>
+          <span class="text-slate-500 dark:text-slate-400 font-normal whitespace-nowrap">
+            Phát triển bởi
+            <a href="https://github.com/hiimtrongvinh/" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-500 hover:underline font-semibold">@hiimtrongvinh</a>
+          </span>
+        </p>
 
-    <!-- Tuyên bố miễn trừ trách nhiệm -->
-    <p class="text-[11.5px] leading-relaxed text-slate-400 max-w-2xl mx-auto">
-      Mọi thông tin luận giải, ngày lành tháng tốt, giờ hoàng đạo trên website mang tính chất chiêm nghiệm và tham khảo. <br> Quý độc giả nên cân nhắc kết hợp cùng các yếu tố thực tiễn khi đưa ra quyết định.
-    </p>
+        <!-- Tuyên bố miễn trừ trách nhiệm -->
+        <p class="text-[11px] sm:text-xs leading-relaxed text-slate-400 dark:text-slate-500 max-w-3xl mx-auto">
+          Mọi thông tin luận giải, ngày lành tháng tốt, giờ hoàng đạo trên website mang tính chất chiêm nghiệm và tham khảo.<br class="hidden sm:inline"> Quý độc giả nên cân nhắc kết hợp cùng các yếu tố thực tiễn khi đưa ra quyết định.
+        </p>
+      </div>
     </footer>
   </div>
 </template>

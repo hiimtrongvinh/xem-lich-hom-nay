@@ -76,13 +76,12 @@ function handleSelectDate(newDate) {
     </div>
 
     <!-- SEO Content Section -->
-    <div class="glass-panel rounded-3xl p-8 border border-slate-200 dark:border-slate-800 space-y-6">
-      <div class="border-b border-slate-200 dark:border-slate-700 pb-4">
-        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <span class="w-1.5 h-6 bg-amber-500 rounded-full"></span>
+    <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-5">
+      <div>
+        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Luận giải chi tiết ngày {{ activeLunarInfo.solarDay }}/{{ activeLunarInfo.solarMonth }}/{{ activeLunarInfo.solarYear }}
         </h3>
-        <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Nội dung giải luận lịch pháp phong thủy tham khảo</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Thông tin lịch pháp & phong thủy tham khảo</p>
       </div>
 
       <div class="space-y-4 text-[13.5px] sm:text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">

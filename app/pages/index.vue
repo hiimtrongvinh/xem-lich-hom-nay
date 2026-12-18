@@ -173,14 +173,13 @@ useSeoMeta({
       </div>
     </div>
 
-    <!-- SECTION 2: Thông tin luận giải chi tiết (Nội dung SEO) -->
-    <div class="glass-panel rounded-3xl p-8 border border-slate-200 dark:border-slate-800 space-y-6">
-      <div class="border-b border-slate-200 dark:border-slate-700 pb-4">
-        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <span class="w-1.5 h-6 bg-amber-500 rounded-full"></span>
+    <!-- SECTION 2: Thông tin luận giải chi tiết -->
+    <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-5">
+      <div>
+        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Luận giải chi tiết ngày {{ activeLunarInfo.solarDay }}/{{ activeLunarInfo.solarMonth }}/{{ activeLunarInfo.solarYear }}
         </h3>
-        <p class="text-sm text-slate-400 dark:text-slate-500 mt-1">Nội dung giải luận lịch pháp phong thủy tham khảo</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Thông tin lịch pháp & phong thủy tham khảo</p>
       </div>
 
       <div class="space-y-4 text-[13.5px] sm:text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
@@ -213,11 +212,11 @@ useSeoMeta({
     </div>
 
     <!-- SECTION 3: Widget đổi ngày âm dương nhanh (Đầu vào, Đầu ra, Nút Chi tiết trên 1 hàng ngang) -->
-    <div class="glass-panel rounded-3xl p-5 border border-slate-200 dark:border-slate-800 space-y-3">
+    <div class="glass-panel rounded-2xl p-5 border border-slate-200 dark:border-slate-800 space-y-4">
       
       <!-- HÀNG 1: Tên Widget | Công tắc dương -> âm / âm -> dương -->
-      <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
-        <h3 class="text-lg font-bold text-slate-700 dark:text-slate-200 tracking-wide">Đổi ngày âm dương nhanh</h3>
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Đổi ngày âm dương nhanh</h3>
         
         <!-- Switch Button Group -->
         <div class="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
@@ -335,8 +334,7 @@ useSeoMeta({
 
     <!-- SECTION 4: Đếm ngược các sự kiện tiếp theo -->
     <div class="space-y-4">
-      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-        <span class="w-1 h-5 bg-red-500 rounded-full"></span>
+      <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
         Sự kiện sắp tới
       </h3>
       
@@ -344,19 +342,20 @@ useSeoMeta({
         <div 
           v-for="evt in countdowns.slice(0, 4)" 
           :key="evt.name" 
-          class="glass-panel glass-panel-hover rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[140px]"
+          class="glass-panel glass-panel-hover rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[144px]"
         >
-          <div>
-            <!-- Tên ngày lễ/sự kiện (chữ vừa in đậm) -->
-            <h4 class="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-snug">{{ evt.name }}</h4>
-            <!-- Ngày dương lịch (chữ nhỏ) -->
-            <span class="text-[11.5px] text-slate-400 dark:text-slate-500 block mt-1">Dương lịch: {{ evt.solarStr }}</span>
+          <div class="space-y-1.5">
+            <span class="text-xs text-slate-500 dark:text-slate-400 block">
+              {{ evt.solarStr }}
+            </span>
+            <h4 class="font-bold text-sm sm:text-[15px] text-slate-900 dark:text-slate-100 leading-snug line-clamp-2">
+              {{ evt.name }}
+            </h4>
           </div>
-          <!-- Còn N ngày. (N chữ lớn màu vàng) -->
-          <div class="mt-4 flex items-baseline gap-1.5 text-slate-600 dark:text-slate-400 text-sm font-bold">
+          <div class="mt-4 flex items-baseline gap-1.5 text-slate-600 dark:text-slate-400 text-sm font-medium">
             <span>Còn</span>
-            <span class="text-3xl font-black text-amber-500 leading-none">{{ evt.daysLeft }}</span>
-            <span>ngày.</span>
+            <span class="text-2xl font-extrabold text-amber-600 dark:text-amber-500 leading-none tabular-nums">{{ evt.daysLeft }}</span>
+            <span>ngày</span>
           </div>
         </div>
       </div>
