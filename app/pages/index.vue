@@ -235,46 +235,62 @@ useSeoMeta({
     </div>
 
     <!-- SECTION 3: Widget đổi ngày âm dương nhanh -->
-    <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-5">
+    <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-6">
       
-      <!-- HÀNG 1: Tên Widget | Công tắc dương -> âm / âm -> dương -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Đổi ngày âm dương nhanh</h3>
+      <!-- HÀNG TRÊN: Tiêu đề | Chế độ + nút đảo chiều | Nút Chi tiết -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          Đổi ngày âm dương nhanh
+        </h3>
         
-        <!-- Switch Button Group -->
-        <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-1 w-full sm:w-auto">
-          <button 
-            @click="isSolarToLunar = true" 
-            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all"
-            :class="isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+        <!-- Chuyển đổi 2 chiều: Dương lịch ⇄ Âm lịch -->
+        <div class="flex items-center gap-2.5 self-start md:self-auto">
+          <span class="text-sm font-bold text-slate-800 dark:text-slate-200 min-w-[70px] text-right">
+            {{ isSolarToLunar ? 'Dương lịch' : 'Âm lịch' }}
+          </span>
+          <button
+            type="button"
+            @click="isSolarToLunar = !isSolarToLunar"
+            title="Đảo chiều chuyển đổi"
+            class="w-9 h-9 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-400 border border-amber-500/30 flex items-center justify-center transition-all hover:scale-105 active:scale-95"
           >
-            Dương lịch → Âm lịch
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+            </svg>
           </button>
-          <button 
-            @click="isSolarToLunar = false" 
-            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all"
-            :class="!isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+          <span class="text-sm font-bold text-amber-600 dark:text-amber-400 min-w-[70px]">
+            {{ isSolarToLunar ? 'Âm lịch' : 'Dương lịch' }}
+          </span>
+        </div>
+
+        <!-- Nút Xem Chi Tiết -->
+        <div class="shrink-0">
+          <NuxtLink 
+            v-if="convResult.success"
+            :to="convResult.url" 
+            class="inline-flex items-center justify-center w-full md:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 hover:text-slate-950 font-bold px-5 py-2 rounded-xl text-sm transition-all shadow-md shadow-amber-500/10"
           >
-            Âm lịch → Dương lịch
-          </button>
+            Chi tiết
+          </NuxtLink>
         </div>
       </div>
 
-      <!-- HÀNG 2: Đầu vào, Đầu ra và Nút Chi tiết trên cùng 1 hàng ngang -->
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 w-full">
+      <!-- HÀNG DƯỚI: 2 cột Input và Output -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
         
-        <!-- Tổ hợp Đầu vào + Mũi tên + Đầu ra -->
-        <div class="flex flex-col lg:flex-row items-center gap-4 w-full xl:w-auto justify-center xl:justify-start">
-          
-          <!-- Cụm Đầu vào -->
-          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 shrink-0">
+        <!-- Cột 1: Input -->
+        <div class="space-y-2.5">
+          <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 block">
+            Nhập ngày {{ isSolarToLunar ? 'dương lịch' : 'âm lịch' }}
+          </span>
+          <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
             <!-- Ngày -->
             <div class="flex items-center gap-2">
               <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Ngày</span>
               <CustomSelect
                 v-model="convDay"
                 :options="convDayOptions"
-                button-class="w-[74px] px-2.5 py-2 text-base font-bold"
+                button-class="w-20 px-2.5 py-2 text-base font-bold"
               />
             </div>
             <!-- Tháng -->
@@ -283,7 +299,7 @@ useSeoMeta({
               <CustomSelect
                 v-model="convMonth"
                 :options="monthOptions"
-                button-class="w-[74px] px-2.5 py-2 text-base font-bold"
+                button-class="w-20 px-2.5 py-2 text-base font-bold"
               />
             </div>
             <!-- Năm -->
@@ -292,59 +308,49 @@ useSeoMeta({
               <CustomSelect
                 v-model="convYear"
                 :options="yearOptions"
-                button-class="w-24 px-2.5 py-2 text-base font-bold"
+                button-class="w-24 sm:w-28 px-2.5 py-2 text-base font-bold"
               />
             </div>
           </div>
+        </div>
 
-          <!-- Mũi tên kết nối -->
-          <div class="hidden lg:block text-slate-400 dark:text-slate-600 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
+        <!-- Cột 2: Output -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+              Kết quả {{ isSolarToLunar ? 'âm lịch' : 'dương lịch' }}
+            </span>
+            <span v-if="convResult.success && convResult.isLeap" class="text-xs bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold px-2.5 py-0.5 rounded-lg">
+              Tháng nhuận
+            </span>
           </div>
 
-          <!-- Cụm Đầu ra (Các ô hiển thị kết quả) -->
-          <div v-if="convResult.success" class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 shrink-0">
+          <div v-if="convResult.success" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
             <!-- Ngày -->
             <div class="flex items-center gap-2">
               <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Ngày</span>
-              <div class="w-[74px] bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+              <div class="w-20 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
                 {{ String(convResult.outDay).padStart(2, '0') }}
               </div>
             </div>
             <!-- Tháng -->
             <div class="flex items-center gap-2">
               <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Tháng</span>
-              <div class="w-[74px] bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+              <div class="w-20 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
                 {{ String(convResult.outMonth).padStart(2, '0') }}
               </div>
             </div>
             <!-- Năm -->
             <div class="flex items-center gap-2">
               <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Năm</span>
-              <div class="w-24 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+              <div class="w-24 sm:w-28 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
                 {{ convResult.outYear }}
               </div>
             </div>
-            <span v-if="convResult.isLeap" class="text-xs bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold px-2.5 py-1 rounded-lg">
-              Nhuận
-            </span>
           </div>
-          <div v-else class="text-sm font-bold text-rose-500">
+          <div v-else class="text-sm font-bold text-rose-500 py-2">
             {{ convResult.msg }}
           </div>
-        </div>
-
-        <!-- Nút Xem Chi Tiết -->
-        <div class="shrink-0 w-full xl:w-auto">
-          <NuxtLink 
-            v-if="convResult.success"
-            :to="convResult.url" 
-            class="w-full xl:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 hover:text-slate-950 font-bold px-6 py-2.5 rounded-xl text-sm transition-all shadow-md shadow-amber-500/10 text-center block"
-          >
-            Chi Tiết
-          </NuxtLink>
         </div>
       </div>
     </div>
