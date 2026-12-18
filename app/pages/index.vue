@@ -237,15 +237,20 @@ useSeoMeta({
     <!-- SECTION 3: Widget đổi ngày âm dương nhanh -->
     <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-6">
       
-      <!-- HÀNG TRÊN: Tiêu đề (trái) | Chế độ + nút đảo chiều (chính giữa cố định) | Nút Chi tiết (phải) -->
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
-        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 md:justify-self-start">
-          Đổi ngày âm dương nhanh
-        </h3>
-        
-        <!-- Chuyển đổi 2 chiều: Dương lịch ⇄ Âm lịch (nút ⇄ cố định chính giữa, không bị xê dịch) -->
-        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 md:justify-self-center">
-          <span class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap text-right min-w-[92px]">
+      <!-- HÀNG TRÊN: [Tiêu đề ... Loại lịch 1] | [⇄] | [Loại lịch 2 ... Chi tiết] -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-4 lg:gap-6">
+        <div class="flex items-center justify-between gap-4">
+          <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            Đổi ngày âm dương nhanh
+          </h3>
+          <span class="hidden lg:inline text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+            {{ isSolarToLunar ? 'Dương lịch' : 'Âm lịch' }}
+          </span>
+        </div>
+
+        <!-- Mobile/Tablet 2-way switcher -->
+        <div class="flex lg:hidden items-center justify-center gap-3">
+          <span class="text-base font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap text-right min-w-[84px]">
             {{ isSolarToLunar ? 'Dương lịch' : 'Âm lịch' }}
           </span>
           <button
@@ -258,17 +263,32 @@ useSeoMeta({
               <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
             </svg>
           </button>
-          <span class="text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap text-left min-w-[92px]">
+          <span class="text-base font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap text-left min-w-[84px]">
             {{ isSolarToLunar ? 'Âm lịch' : 'Dương lịch' }}
           </span>
         </div>
 
-        <!-- Nút Xem Chi Tiết -->
-        <div class="md:justify-self-end">
+        <!-- Desktop: Nút đảo chiều cố định chính giữa -->
+        <button
+          type="button"
+          @click="isSolarToLunar = !isSolarToLunar"
+          title="Đảo chiều chuyển đổi"
+          class="hidden lg:flex w-9 h-9 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-400 border border-amber-500/30 items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0 justify-self-center"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+          </svg>
+        </button>
+
+        <!-- Phải: Loại lịch 2 (thẳng mép trái với Kết quả:) + Nút Chi tiết -->
+        <div class="flex items-center justify-between gap-4">
+          <span class="hidden lg:inline text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">
+            {{ isSolarToLunar ? 'Âm lịch' : 'Dương lịch' }}
+          </span>
           <NuxtLink 
             v-if="convResult.success"
             :to="convResult.url" 
-            class="inline-flex items-center justify-center w-full md:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 hover:text-slate-950 font-bold px-5 py-2 rounded-xl text-sm transition-all shadow-md shadow-amber-500/10"
+            class="inline-flex items-center justify-center w-full lg:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 hover:text-slate-950 font-bold px-5 py-2 rounded-xl text-sm transition-all shadow-md shadow-amber-500/10 ml-auto"
           >
             Chi tiết
           </NuxtLink>
