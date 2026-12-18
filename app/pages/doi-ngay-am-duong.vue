@@ -39,20 +39,26 @@ const yearOptions = Array.from({ length: 101 }, (_, i) => 1970 + i) // 1970 to 2
 const targetSolarDate = computed(() => {
   if (isSolarToLunar.value) {
     const d = parseInt(solarDay.value, 10)
-    const m = parseInt(solarMonth.value, 10) - 1
+    const m = parseInt(solarMonth.value, 10)
     const y = parseInt(solarYear.value, 10)
-    const date = new Date(y, m, d)
-    if (isNaN(date.getTime())) return null
+    if (isNaN(d) || isNaN(m) || isNaN(y) || m < 1 || m > 12 || d < 1 || d > 31 || y < 1900 || y > 2100) {
+      return null
+    }
+    const date = new Date(y, m - 1, d)
+    if (isNaN(date.getTime()) || date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) {
+      return null
+    }
     return date
   } else {
     // Convert Lunar to Solar
+    const d = parseInt(lunarDay.value, 10)
+    const m = parseInt(lunarMonth.value, 10)
+    const y = parseInt(lunarYear.value, 10)
+    if (isNaN(d) || isNaN(m) || isNaN(y) || m < 1 || m > 12 || d < 1 || d > 30 || y < 1900 || y > 2100) {
+      return null
+    }
     const leapVal = lunarLeap.value ? 1 : 0
-    const res = convertLunar2Solar(
-      parseInt(lunarDay.value, 10),
-      parseInt(lunarMonth.value, 10),
-      parseInt(lunarYear.value, 10),
-      leapVal
-    )
+    const res = convertLunar2Solar(d, m, y, leapVal)
     if (res[0] === 0) return null
     return new Date(res[2], res[1] - 1, res[0])
   }
@@ -100,8 +106,8 @@ const conversionResult = computed(() => {
 })
 
 useSeoMeta({
-  title: 'Đổi Ngày Âm Dương - Lịch Vạn Niên Vệ Tinh',
-  description: 'Công cụ chuyển đổi ngày dương lịch sang ngày âm lịch và ngược lại nhanh chóng, chính xác bằng thuật toán JS.'
+  title: 'Đổi Ngày Âm Dương - Xem Lịch Hôm Nay',
+  description: 'Công cụ chuyển đổi ngày dương lịch sang ngày âm lịch và ngược lại nhanh chóng, chính xác.'
 })
 </script>
 

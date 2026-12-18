@@ -57,14 +57,21 @@ const yearOptions = Array.from({ length: 101 }, (_, i) => 1970 + i)
 
 // Calculate result instantly using reactive computed properties
 const convResult = computed(() => {
+  const d = parseInt(convDay.value, 10)
+  const m = parseInt(convMonth.value, 10)
+  const y = parseInt(convYear.value, 10)
+
   if (isSolarToLunar.value) {
+    if (isNaN(d) || isNaN(m) || isNaN(y) || m < 1 || m > 12 || d < 1 || d > 31 || y < 1900 || y > 2100) {
+      return { success: false, msg: 'Ngày dương không hợp lệ' }
+    }
+    const checkDate = new Date(y, m - 1, d)
+    if (checkDate.getFullYear() !== y || checkDate.getMonth() !== m - 1 || checkDate.getDate() !== d) {
+      return { success: false, msg: 'Ngày dương không tồn tại' }
+    }
     try {
-      const res = convertSolar2Lunar(
-        parseInt(convDay.value, 10),
-        parseInt(convMonth.value, 10),
-        parseInt(convYear.value, 10)
-      )
-      const formattedDate = `${convYear.value}-${String(convMonth.value).padStart(2, '0')}-${String(convDay.value).padStart(2, '0')}`
+      const res = convertSolar2Lunar(d, m, y)
+      const formattedDate = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
       return {
         success: true,
         outDay: res[0],
@@ -77,13 +84,11 @@ const convResult = computed(() => {
       return { success: false, msg: 'Ngày dương không hợp lệ' }
     }
   } else {
+    if (isNaN(d) || isNaN(m) || isNaN(y) || m < 1 || m > 12 || d < 1 || d > 30 || y < 1900 || y > 2100) {
+      return { success: false, msg: 'Ngày âm không hợp lệ' }
+    }
     try {
-      const res = convertLunar2Solar(
-        parseInt(convDay.value, 10),
-        parseInt(convMonth.value, 10),
-        parseInt(convYear.value, 10),
-        0 // non-leap default for quick widget
-      )
+      const res = convertLunar2Solar(d, m, y, 0)
       if (res[0] === 0) return { success: false, msg: 'Ngày âm không tồn tại.' }
       const formattedDate = `${res[2]}-${String(res[1]).padStart(2, '0')}-${String(res[0]).padStart(2, '0')}`
       return {
