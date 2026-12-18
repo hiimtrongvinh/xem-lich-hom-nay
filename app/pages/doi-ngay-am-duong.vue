@@ -127,8 +127,8 @@ useSeoMeta({
     <!-- Switch and Input panel layout (Left: Day Block col-span-5, Right: Converter col-span-7) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
       
-      <!-- Calendar Day Block (Left 5 columns) - Shifted to bottom on mobile -->
-      <div class="lg:col-span-5 flex flex-col order-2 lg:order-1">
+      <!-- Calendar Day Block (Left 6 columns) - Shifted to bottom on mobile -->
+      <div class="lg:col-span-6 flex flex-col order-2 lg:order-1">
         <div class="flex-grow">
           <div v-if="targetLunarInfo" class="h-full">
             <CalendarBlock :info="targetLunarInfo" @go-today="router.push('/')" />
@@ -145,36 +145,36 @@ useSeoMeta({
         </div>
       </div>
 
-      <!-- Input Panel / Conversion Tool (Right 7 columns) - Displayed first on mobile -->
-      <div class="lg:col-span-7 flex flex-col order-1 lg:order-2">
-        <div class="glass-panel rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-between space-y-6">
-          
-          <!-- Header -->
-          <div class="space-y-1.5">
-            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Công Cụ Đổi Ngày Âm Dương</h1>
-            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Chuyển đổi qua lại giữa lịch âm và lịch dương kèm thông tin chi tiết</p>
-          </div>
+      <!-- Input Panel / Conversion Tool (Right 6 columns) - Displayed first on mobile -->
+      <div class="lg:col-span-6 flex flex-col order-1 lg:order-2">
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-center">
+          <div class="max-w-lg mx-auto w-full space-y-7">
+            <!-- Header -->
+            <div class="space-y-1.5">
+              <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Công Cụ Đổi Ngày Âm Dương</h1>
+              <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Chuyển đổi qua lại giữa lịch âm và lịch dương kèm thông tin chi tiết</p>
+            </div>
 
-          <!-- Mode Switcher (Full-width) -->
-          <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-1 w-full">
-            <button 
-              @click="isSolarToLunar = true"
-              class="py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all"
-              :class="isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-            >
-              Dương lịch → Âm lịch
-            </button>
-            <button 
-              @click="isSolarToLunar = false"
-              class="py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all"
-              :class="!isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-            >
-              Âm lịch → Dương lịch
-            </button>
-          </div>
+            <!-- Mode Switcher -->
+            <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-1 w-full">
+              <button 
+                @click="isSolarToLunar = true"
+                class="py-2.5 px-3 rounded-lg text-sm sm:text-[15px] font-bold transition-all"
+                :class="isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+              >
+                Dương lịch → Âm lịch
+              </button>
+              <button 
+                @click="isSolarToLunar = false"
+                class="py-2.5 px-3 rounded-lg text-sm sm:text-[15px] font-bold transition-all"
+                :class="!isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+              >
+                Âm lịch → Dương lịch
+              </button>
+            </div>
 
-          <!-- Input & Output -->
-          <div class="space-y-6 flex-grow flex flex-col justify-center">
+            <!-- Input & Output -->
+            <div class="space-y-8 pt-1">
             <!-- Input Section -->
             <div class="space-y-3">
               <div class="flex items-center gap-4 flex-wrap">
@@ -291,6 +291,7 @@ useSeoMeta({
               <div v-else class="text-rose-600 dark:text-rose-400 text-sm font-semibold py-1">
                 {{ conversionResult.msg }}
               </div>
+            </div>
             </div>
           </div>
         </div>
