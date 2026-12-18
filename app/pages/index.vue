@@ -237,15 +237,15 @@ useSeoMeta({
     <!-- SECTION 3: Widget đổi ngày âm dương nhanh -->
     <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-6">
       
-      <!-- HÀNG TRÊN: Tiêu đề (trái) | Chế độ + nút đảo chiều (chính giữa) | Nút Chi tiết (phải) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-3">
+      <!-- HÀNG TRÊN: Tiêu đề (trái) | Chế độ + nút đảo chiều (chính giữa cố định) | Nút Chi tiết (phải) -->
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
         <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 md:justify-self-start">
           Đổi ngày âm dương nhanh
         </h3>
         
-        <!-- Chuyển đổi 2 chiều: Dương lịch ⇄ Âm lịch (nằm chính giữa) -->
-        <div class="flex items-center justify-center gap-3 md:justify-self-center">
-          <span class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+        <!-- Chuyển đổi 2 chiều: Dương lịch ⇄ Âm lịch (nút ⇄ cố định chính giữa, không bị xê dịch) -->
+        <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 md:justify-self-center">
+          <span class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap text-right min-w-[92px]">
             {{ isSolarToLunar ? 'Dương lịch' : 'Âm lịch' }}
           </span>
           <button
@@ -258,7 +258,7 @@ useSeoMeta({
               <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
             </svg>
           </button>
-          <span class="text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">
+          <span class="text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap text-left min-w-[92px]">
             {{ isSolarToLunar ? 'Âm lịch' : 'Dương lịch' }}
           </span>
         </div>
@@ -275,11 +275,11 @@ useSeoMeta({
         </div>
       </div>
 
-      <!-- HÀNG DƯỚI: Input (trái) | Mũi tên mờ (chính giữa) | Output (phải) -->
+      <!-- HÀNG DƯỚI: Input (căn sát giữa trái) | Mũi tên mờ (chính giữa) | Output (căn sát giữa phải) -->
       <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-4 lg:gap-6">
         
         <!-- Cột 1: Input -->
-        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 sm:gap-x-5 gap-y-2.5">
+        <div class="flex flex-wrap items-center justify-center lg:justify-end gap-x-4 sm:gap-x-5 gap-y-2.5">
           <!-- Ngày -->
           <div class="flex items-center gap-2">
             <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Ngày</span>
@@ -309,15 +309,15 @@ useSeoMeta({
           </div>
         </div>
 
-        <!-- Mũi tên mờ ở chính giữa -->
-        <div class="hidden lg:flex items-center justify-center text-slate-300 dark:text-slate-700">
+        <!-- Mũi tên mờ ở chính giữa (thẳng hàng dọc với nút ⇄ ở trên) -->
+        <div class="hidden lg:flex items-center justify-center text-slate-300 dark:text-slate-700 w-9">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
           </svg>
         </div>
 
         <!-- Cột 2: Output -->
-        <div v-if="convResult.success" class="flex flex-wrap items-center justify-center lg:justify-end gap-x-4 sm:gap-x-5 gap-y-2.5">
+        <div v-if="convResult.success" class="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 sm:gap-x-5 gap-y-2.5">
           <!-- Ngày -->
           <div class="flex items-center gap-2">
             <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium">Ngày</span>
