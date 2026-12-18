@@ -127,8 +127,8 @@ useSeoMeta({
     <!-- Switch and Input panel layout (Left: Day Block col-span-5, Right: Converter col-span-7) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
       
-      <!-- Calendar Day Block (Left 6 columns) - Shifted to bottom on mobile -->
-      <div class="lg:col-span-6 flex flex-col order-2 lg:order-1">
+      <!-- Calendar Day Block (Left 5 columns) - Shifted to bottom on mobile -->
+      <div class="lg:col-span-5 flex flex-col order-2 lg:order-1">
         <div class="flex-grow">
           <div v-if="targetLunarInfo" class="h-full">
             <CalendarBlock :info="targetLunarInfo" @go-today="router.push('/')" />
@@ -145,8 +145,8 @@ useSeoMeta({
         </div>
       </div>
 
-      <!-- Input Panel / Conversion Tool (Right 6 columns) - Displayed first on mobile -->
-      <div class="lg:col-span-6 flex flex-col order-1 lg:order-2">
+      <!-- Input Panel / Conversion Tool (Right 7 columns) - Displayed first on mobile -->
+      <div class="lg:col-span-7 flex flex-col order-1 lg:order-2">
         <div class="glass-panel rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-center">
           <div class="max-w-lg mx-auto w-full space-y-7">
             <!-- Header -->
