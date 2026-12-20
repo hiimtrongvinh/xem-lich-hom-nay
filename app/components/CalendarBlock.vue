@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = defineProps({
   info: {
@@ -11,12 +11,42 @@ const props = defineProps({
 defineEmits(['go-today'])
 
 const todayState = useState('today-state', () => new Date())
+const { getEventsForDate, addEvent, updateEvent, deleteEvent } = usePersonalEvents()
 
 const isDateToday = computed(() => {
   return props.info.solarDay === todayState.value.getDate() &&
          props.info.solarMonth === todayState.value.getMonth() + 1 &&
          props.info.solarYear === todayState.value.getFullYear()
 })
+
+const currentBlockDate = computed(() => {
+  return new Date(props.info.solarYear, props.info.solarMonth - 1, props.info.solarDay)
+})
+
+const dayPersonalEvents = computed(() => {
+  return getEventsForDate(currentBlockDate.value)
+})
+
+const isModalOpen = ref(false)
+const editingEvent = ref(null)
+
+function openAddForThisDay() {
+  editingEvent.value = null
+  isModalOpen.value = true
+}
+
+function openEditForThisDay(evt) {
+  editingEvent.value = evt
+  isModalOpen.value = true
+}
+
+function handleSaveEvent(payload) {
+  if (editingEvent.value) {
+    updateEvent(editingEvent.value.id, payload)
+  } else {
+    addEvent(payload)
+  }
+}
 </script>
 
 <template>
@@ -125,6 +155,49 @@ const isDateToday = computed(() => {
           </span>
         </div>
       </div>
+
+      <!-- 6. Sự kiện cá nhân trong ngày -->
+      <div class="space-y-2 pt-1">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[13px] font-bold text-slate-400 dark:text-slate-500">Sự kiện cá nhân</span>
+          <button
+            type="button"
+            @click="openAddForThisDay"
+            class="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="w-3.5 h-3.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            Thêm sự kiện
+          </button>
+        </div>
+
+        <div v-if="dayPersonalEvents.length > 0" class="space-y-1.5">
+          <button
+            v-for="evt in dayPersonalEvents"
+            :key="evt.id"
+            type="button"
+            @click="openEditForThisDay(evt)"
+            class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/15 border border-sky-500/20 text-left transition-colors group"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-sky-500 shrink-0"></span>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">{{ evt.title }}</span>
+            </div>
+            <span class="text-[10.5px] font-medium text-sky-700 dark:text-sky-300 shrink-0">
+              {{ evt.calendarType === 'lunar' ? 'Âm' : 'Dương' }}{{ evt.repeatYearly ? ' · Hàng năm' : '' }}
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
+
+    <EventModal
+      v-model="isModalOpen"
+      :initial-date="currentBlockDate"
+      :edit-event="editingEvent"
+      @save="handleSaveEvent"
+      @delete="deleteEvent"
+    />
   </div>
 </template>

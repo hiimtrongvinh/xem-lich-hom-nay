@@ -142,6 +142,28 @@ const convResult = computed(() => {
 })
 
 // ================= COUNTDOWN DATA =================
+const { getUpcomingPersonalEvents, addEvent, updateEvent, deleteEvent } = usePersonalEvents()
+const isEventModalOpen = ref(false)
+const editingPersonalEvent = ref(null)
+
+function openAddEventModal() {
+  editingPersonalEvent.value = null
+  isEventModalOpen.value = true
+}
+
+function openEditEventModal(evt) {
+  editingPersonalEvent.value = evt
+  isEventModalOpen.value = true
+}
+
+function handleSavePersonalEvent(payload) {
+  if (editingPersonalEvent.value) {
+    updateEvent(editingPersonalEvent.value.id, payload)
+  } else {
+    addEvent(payload)
+  }
+}
+
 const countdowns = computed(() => {
   const today = activeDate.value
   const currentYear = today.getFullYear()
@@ -160,7 +182,9 @@ const countdowns = computed(() => {
     const m = String(solarDate.getMonth() + 1).padStart(2, '0')
     const d = String(solarDate.getDate()).padStart(2, '0')
     results.push({
+      id: `lunar-${evt.name}`,
       name: evt.name,
+      isPersonal: false,
       daysLeft,
       solarStr: `${solarDate.getDate()}/${solarDate.getMonth() + 1}/${y}`,
       url: `/ngay/${y}-${m}-${d}`
@@ -179,14 +203,19 @@ const countdowns = computed(() => {
     const m = String(solarDate.getMonth() + 1).padStart(2, '0')
     const d = String(solarDate.getDate()).padStart(2, '0')
     results.push({
+      id: `solar-${evt.name}`,
       name: evt.name,
+      isPersonal: false,
       daysLeft,
       solarStr: `${solarDate.getDate()}/${solarDate.getMonth() + 1}/${y}`,
       url: `/ngay/${y}-${m}-${d}`
     })
   })
-  
-  return results.sort((a, b) => a.daysLeft - b.daysLeft)
+
+  const personal = getUpcomingPersonalEvents(today)
+  const merged = [...personal, ...results].sort((a, b) => a.daysLeft - b.daysLeft)
+  const limit = personal.length > 0 ? Math.max(4, Math.min(8, personal.length + 4)) : 4
+  return merged.slice(0, limit)
 })
 
 function scrollToTop() {
@@ -431,33 +460,74 @@ useSeoMeta({
 
     <!-- SECTION 4: Đếm ngược các sự kiện tiếp theo -->
     <div class="space-y-4">
-      <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-        Sự kiện sắp tới
-      </h3>
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          Sự kiện sắp tới
+        </h3>
+        <button
+          type="button"
+          @click="openAddEventModal"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-400 border border-sky-500/25 transition-all"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Thêm sự kiện
+        </button>
+      </div>
       
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch">
         <NuxtLink 
-          v-for="evt in countdowns.slice(0, 4)" 
-          :key="evt.name" 
+          v-for="evt in countdowns" 
+          :key="evt.id" 
           :to="evt.url"
           @click="scrollToTop"
           class="glass-panel glass-panel-hover rounded-2xl p-3.5 sm:p-5 border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[120px] sm:min-h-[144px] cursor-pointer group"
         >
           <div class="space-y-1.5">
-            <span class="text-xs text-slate-500 dark:text-slate-400 block">
-              {{ evt.solarStr }}
-            </span>
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                {{ evt.solarStr }}
+              </span>
+              <div v-if="evt.isPersonal" class="flex items-center gap-1 shrink-0">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300">
+                  Cá nhân
+                </span>
+                <button
+                  type="button"
+                  title="Chỉnh sửa sự kiện"
+                  @click.prevent.stop="openEditEventModal(evt.rawEvent)"
+                  class="w-5 h-5 rounded-md text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10 flex items-center justify-center transition-colors"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
             <h4 class="font-bold text-[13px] sm:text-[15px] text-slate-900 dark:text-slate-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug sm:line-clamp-2">
               {{ evt.name }}
             </h4>
           </div>
           <div class="mt-3 sm:mt-4 flex items-baseline gap-1.5 text-slate-600 dark:text-slate-400 text-xs sm:text-sm font-medium">
-            <span>Còn</span>
-            <span class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-500 leading-none tabular-nums">{{ evt.daysLeft }}</span>
-            <span>ngày</span>
+            <template v-if="evt.daysLeft === 0">
+              <span class="text-base sm:text-lg font-extrabold text-sky-600 dark:text-sky-400">Hôm nay</span>
+            </template>
+            <template v-else>
+              <span>Còn</span>
+              <span class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-500 leading-none tabular-nums">{{ evt.daysLeft }}</span>
+              <span>ngày</span>
+            </template>
           </div>
         </NuxtLink>
       </div>
     </div>
+
+    <EventModal
+      v-model="isEventModalOpen"
+      :edit-event="editingPersonalEvent"
+      @save="handleSavePersonalEvent"
+      @delete="deleteEvent"
+    />
   </div>
 </template>

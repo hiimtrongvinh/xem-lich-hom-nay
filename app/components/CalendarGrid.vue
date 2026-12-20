@@ -16,6 +16,7 @@ const props = defineProps({
 const emit = defineEmits(['select-date', 'change-view'])
 
 const todayState = useState('today-state', () => new Date())
+const { getEventsForDate } = usePersonalEvents()
 
 const viewYear = ref(props.activeDate.getFullYear())
 const viewMonth = ref(props.activeDate.getMonth())
@@ -217,10 +218,16 @@ function isSpecialLunarDay(day) {
           ]"
         >
           <!-- Today Indicator dot -->
-          <span 
-            v-if="isToday(day.date)" 
-            class="absolute w-1.5 h-1.5 rounded-full bg-red-500 top-1 right-1"
-          ></span>
+          <div class="absolute top-1 right-1 flex flex-col items-center gap-0.5 pointer-events-none">
+            <span 
+              v-if="isToday(day.date)" 
+              class="w-1.5 h-1.5 rounded-full bg-red-500"
+            ></span>
+            <span 
+              v-if="getEventsForDate(day.date).length > 0" 
+              class="w-1.5 h-1.5 rounded-full bg-sky-500"
+            ></span>
+          </div>
 
           <!-- Solar day -->
           <div class="text-sm xs:text-base sm:text-lg font-extrabold text-left pl-1 leading-tight">
@@ -268,6 +275,10 @@ function isSpecialLunarDay(day) {
       <div class="flex items-center gap-1">
         <span class="w-2 h-2 rounded-full bg-rose-500"></span>
         <span>Ngày lễ</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+        <span>Cá nhân</span>
       </div>
     </div>
   </div>
