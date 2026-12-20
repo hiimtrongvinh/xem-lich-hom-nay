@@ -159,21 +159,21 @@ useSeoMeta({
               <p class="text-[11.5px] text-emerald-800 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/20 p-2.5 rounded-xl border border-emerald-500/10 leading-relaxed shrink-0">
                 <strong>Ngày Hoàng Đạo:</strong> Là ngày cát lành có sao tốt hộ trì, thích hợp tiến hành đại sự như cưới hỏi, khởi công, khai trương để thuận lợi cát tường.
               </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <NuxtLink 
                   v-for="day in hoangDaoDays" 
                   :key="day.solarDay"
                   :to="`/ngay/${day.solarYear}-${String(day.solarMonth).padStart(2, '0')}-${String(day.solarDay).padStart(2, '0')}`"
-                  class="flex items-center gap-3 p-2.5 bg-emerald-50/40 dark:bg-emerald-950/20 hover:bg-emerald-50 dark:hover:bg-emerald-950/35 border border-emerald-500/15 rounded-xl transition-all"
+                  class="flex items-center gap-2.5 p-2 bg-emerald-50/40 dark:bg-emerald-950/20 hover:bg-emerald-50 dark:hover:bg-emerald-950/35 border border-emerald-500/15 rounded-xl transition-all"
                 >
-                  <span class="w-9 h-9 rounded-xl bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm flex items-center justify-center tabular-nums shrink-0">
+                  <span class="w-8 h-8 rounded-lg bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-extrabold text-xs flex items-center justify-center tabular-nums shrink-0">
                     {{ String(day.solarDay).padStart(2, '0') }}
                   </span>
                   <div class="min-w-0">
-                    <div class="font-bold text-xs sm:text-[13px] text-slate-800 dark:text-slate-100 leading-snug">
+                    <div class="font-bold text-[11.5px] text-slate-800 dark:text-slate-100 leading-snug truncate">
                       {{ day.dayOfWeek }} ngày {{ String(day.solarDay).padStart(2, '0') }}/{{ String(day.solarMonth).padStart(2, '0') }}
                     </div>
-                    <div class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug truncate">
                       Âm lịch: {{ String(day.lunarDay).padStart(2, '0') }}/{{ String(day.lunarMonth).padStart(2, '0') }} ({{ day.dayCanChi }})
                     </div>
                   </div>
@@ -186,21 +186,21 @@ useSeoMeta({
               <p class="text-[11.5px] text-rose-800 dark:text-rose-300 bg-rose-50/80 dark:bg-rose-950/20 p-2.5 rounded-xl border border-rose-500/10 leading-relaxed shrink-0">
                 <strong>Ngày Hắc Đạo:</strong> Là ngày chịu sự chi phối của hung tinh. Tránh khởi sự các công việc quan trọng, chỉ nên làm việc thường nhật để tránh trắc trở.
               </p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <NuxtLink 
                   v-for="day in hacDaoDays" 
                   :key="day.solarDay"
                   :to="`/ngay/${day.solarYear}-${String(day.solarMonth).padStart(2, '0')}-${String(day.solarDay).padStart(2, '0')}`"
-                  class="flex items-center gap-3 p-2.5 bg-rose-50/30 dark:bg-rose-950/15 hover:bg-rose-50/70 dark:hover:bg-rose-950/30 border border-rose-500/15 rounded-xl transition-all"
+                  class="flex items-center gap-2.5 p-2 bg-rose-50/30 dark:bg-rose-950/15 hover:bg-rose-50/70 dark:hover:bg-rose-950/30 border border-rose-500/15 rounded-xl transition-all"
                 >
-                  <span class="w-9 h-9 rounded-xl bg-rose-500/15 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 font-extrabold text-sm flex items-center justify-center tabular-nums shrink-0">
+                  <span class="w-8 h-8 rounded-lg bg-rose-500/15 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 font-extrabold text-xs flex items-center justify-center tabular-nums shrink-0">
                     {{ String(day.solarDay).padStart(2, '0') }}
                   </span>
                   <div class="min-w-0">
-                    <div class="font-bold text-xs sm:text-[13px] text-slate-800 dark:text-slate-100 leading-snug">
+                    <div class="font-bold text-[11.5px] text-slate-800 dark:text-slate-100 leading-snug truncate">
                       {{ day.dayOfWeek }} ngày {{ String(day.solarDay).padStart(2, '0') }}/{{ String(day.solarMonth).padStart(2, '0') }}
                     </div>
-                    <div class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug truncate">
                       Âm lịch: {{ String(day.lunarDay).padStart(2, '0') }}/{{ String(day.lunarMonth).padStart(2, '0') }} ({{ day.dayCanChi }})
                     </div>
                   </div>
