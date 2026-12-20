@@ -190,14 +190,14 @@ useSeoMeta({
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-1 w-full">
               <button 
                 @click="isSolarToLunar = true"
-                class="py-2.5 px-3 rounded-lg text-sm sm:text-[15px] font-bold transition-all"
+                class="py-2.5 px-2 sm:px-3 rounded-lg text-xs sm:text-[15px] font-bold transition-all whitespace-nowrap"
                 :class="isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
               >
                 Dương lịch → Âm lịch
               </button>
               <button 
                 @click="isSolarToLunar = false"
-                class="py-2.5 px-3 rounded-lg text-sm sm:text-[15px] font-bold transition-all"
+                class="py-2.5 px-2 sm:px-3 rounded-lg text-xs sm:text-[15px] font-bold transition-all whitespace-nowrap"
                 :class="!isSolarToLunar ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
               >
                 Âm lịch → Dương lịch
@@ -231,55 +231,61 @@ useSeoMeta({
                 </label>
               </div>
               
-              <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
+              <div class="grid grid-cols-3 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-3 sm:gap-y-3">
                 <!-- Ngày đầu vào -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Ngày</span>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                  <span class="text-xs sm:text-base text-slate-600 dark:text-slate-300 font-medium shrink-0">Ngày</span>
                   <CustomSelect
                     v-if="isSolarToLunar"
                     v-model="solarDay"
                     :options="solarDayOptions"
-                    button-class="w-20 px-2.5 py-2 text-base font-bold"
+                    class="w-full sm:w-auto"
+                    button-class="w-full sm:w-20 px-2.5 py-2 text-base font-bold"
                   />
                   <CustomSelect
                     v-else
                     v-model="lunarDay"
                     :options="lunarDayOptions"
-                    button-class="w-20 px-2.5 py-2 text-base font-bold"
+                    class="w-full sm:w-auto"
+                    button-class="w-full sm:w-20 px-2.5 py-2 text-base font-bold"
                   />
                 </div>
 
                 <!-- Tháng đầu vào -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Tháng</span>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                  <span class="text-xs sm:text-base text-slate-600 dark:text-slate-300 font-medium shrink-0">Tháng</span>
                   <CustomSelect
                     v-if="isSolarToLunar"
                     v-model="solarMonth"
                     :options="monthOptions"
-                    button-class="w-20 px-2.5 py-2 text-base font-bold"
+                    class="w-full sm:w-auto"
+                    button-class="w-full sm:w-20 px-2.5 py-2 text-base font-bold"
                   />
                   <CustomSelect
                     v-else
                     v-model="lunarMonth"
                     :options="monthOptions"
-                    button-class="w-20 px-2.5 py-2 text-base font-bold"
+                    class="w-full sm:w-auto"
+                    button-class="w-full sm:w-20 px-2.5 py-2 text-base font-bold"
                   />
                 </div>
 
                 <!-- Năm đầu vào -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Năm</span>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                  <span class="text-xs sm:text-base text-slate-600 dark:text-slate-300 font-medium shrink-0">Năm</span>
                   <CustomSelect
                     v-if="isSolarToLunar"
                     v-model="solarYear"
                     :options="yearOptions"
-                    button-class="w-24 sm:w-28 px-2.5 py-2 text-base font-bold"
+                    class="w-full sm:w-auto"
+                    button-class="w-full sm:w-28 px-2.5 py-2 text-base font-bold"
                   />
                   <CustomSelect
                     v-else
                     v-model="lunarYear"
                     :options="yearOptions"
-                    button-class="w-24 sm:w-28 px-2.5 py-2 text-base font-bold"
+                    class="w-full sm:w-auto"
+                    button-class="w-full sm:w-28 px-2.5 py-2 text-base font-bold"
                   />
                 </div>
               </div>
@@ -296,27 +302,27 @@ useSeoMeta({
                 </span>
               </div>
               
-              <div v-if="conversionResult.success" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
+              <div v-if="conversionResult.success" class="grid grid-cols-3 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-3 sm:gap-y-3">
                 <!-- Ngày đầu ra -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Ngày</span>
-                  <div class="w-20 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                  <span class="text-xs sm:text-base text-slate-600 dark:text-slate-300 font-medium shrink-0">Ngày</span>
+                  <div class="w-full sm:w-20 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
                     {{ String(conversionResult.outDay).padStart(2, '0') }}
                   </div>
                 </div>
 
                 <!-- Tháng đầu ra -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Tháng</span>
-                  <div class="w-20 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                  <span class="text-xs sm:text-base text-slate-600 dark:text-slate-300 font-medium shrink-0">Tháng</span>
+                  <div class="w-full sm:w-20 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
                     {{ String(conversionResult.outMonth).padStart(2, '0') }}
                   </div>
                 </div>
 
                 <!-- Năm đầu ra -->
-                <div class="flex items-center gap-2.5 sm:gap-3">
-                  <span class="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium shrink-0">Năm</span>
-                  <div class="w-24 sm:w-28 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                  <span class="text-xs sm:text-base text-slate-600 dark:text-slate-300 font-medium shrink-0">Năm</span>
+                  <div class="w-full sm:w-28 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl px-2.5 py-2 text-base font-extrabold text-center text-amber-600 dark:text-amber-400 tabular-nums select-all">
                     {{ conversionResult.outYear }}
                   </div>
                 </div>
