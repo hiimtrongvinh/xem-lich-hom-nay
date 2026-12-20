@@ -270,18 +270,18 @@ onUnmounted(() => {
               </label>
             </div>
 
-            <div class="grid gap-2.5" :class="repeatYearly ? 'grid-cols-2' : 'grid-cols-3'">
-              <div class="space-y-1">
-                <span class="text-xs text-slate-500 dark:text-slate-400 block">Ngày</span>
-                <CustomSelect v-model="day" :options="dayOptions" class="w-full" button-class="w-full px-2.5 py-2 text-sm font-bold" />
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Ngày</span>
+                <CustomSelect v-model="day" :options="dayOptions" button-class="w-20 px-2.5 py-2 text-sm font-bold" />
               </div>
-              <div class="space-y-1">
-                <span class="text-xs text-slate-500 dark:text-slate-400 block">Tháng</span>
-                <CustomSelect v-model="month" :options="monthOptions" class="w-full" button-class="w-full px-2.5 py-2 text-sm font-bold" />
+              <div class="flex items-center gap-2">
+                <span class="text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Tháng</span>
+                <CustomSelect v-model="month" :options="monthOptions" button-class="w-20 px-2.5 py-2 text-sm font-bold" />
               </div>
-              <div v-if="!repeatYearly" class="space-y-1">
-                <span class="text-xs text-slate-500 dark:text-slate-400 block">Năm</span>
-                <CustomSelect v-model="year" :options="yearOptions" class="w-full" button-class="w-full px-2.5 py-2 text-sm font-bold" />
+              <div v-if="!repeatYearly" class="flex items-center gap-2">
+                <span class="text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Năm</span>
+                <CustomSelect v-model="year" :options="yearOptions" button-class="w-24 px-2.5 py-2 text-sm font-bold" />
               </div>
             </div>
           </div>
@@ -291,7 +291,7 @@ onUnmounted(() => {
           </p>
 
           <!-- Storage Notice -->
-          <p class="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 rounded-xl px-3 py-2">
+          <p class="text-xs leading-relaxed text-slate-400 dark:text-slate-500">
             Sự kiện chỉ lưu trên trình duyệt này và sẽ mất nếu bạn xóa dữ liệu web.
           </p>
 
