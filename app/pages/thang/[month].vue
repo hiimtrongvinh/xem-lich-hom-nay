@@ -65,11 +65,15 @@ const holidaysInMonth = computed(() => {
 
   solarHolidays.forEach(h => {
     if (h.month === month) {
+      const dayInfo = daysInMonth.value.find(d => d.solarDay === h.day)
+      const dd = String(h.day).padStart(2, '0')
+      const mm = String(h.month).padStart(2, '0')
       currentMonthHolidays.push({
         day: h.day,
         name: h.name,
         type: 'solar',
-        dateStr: `Dương lịch: Ngày ${h.day}/${h.month}`
+        url: `/ngay/${year}-${mm}-${dd}`,
+        dateStr: `${dayInfo ? dayInfo.dayOfWeek + ' ' : ''}ngày ${dd}/${mm}`
       })
     }
   })
@@ -77,11 +81,16 @@ const holidaysInMonth = computed(() => {
   daysInMonth.value.forEach(day => {
     lunarHolidays.forEach(h => {
       if (day.lunarDay === h.day && day.lunarMonth === h.month && !day.isLeap) {
+        const sDd = String(day.solarDay).padStart(2, '0')
+        const sMm = String(day.solarMonth).padStart(2, '0')
+        const lDd = String(day.lunarDay).padStart(2, '0')
+        const lMm = String(day.lunarMonth).padStart(2, '0')
         currentMonthHolidays.push({
           day: day.solarDay,
           name: h.name,
           type: 'lunar',
-          dateStr: `Âm lịch: Ngày ${day.lunarDay}/${day.lunarMonth}`
+          url: `/ngay/${day.solarYear}-${sMm}-${sDd}`,
+          dateStr: `${day.dayOfWeek} ngày ${sDd}/${sMm} tức ngày ${lDd}/${lMm} âm lịch`
         })
       }
     })
@@ -211,19 +220,20 @@ useSeoMeta({
             <!-- Ngày Lễ Tab -->
             <div v-show="activeTab === 'holiday'" class="lg:absolute lg:inset-0 lg:overflow-y-auto pr-1 space-y-3">
               <div v-if="holidaysInMonth.length > 0" class="space-y-2">
-                <div 
+                <NuxtLink 
                   v-for="h in holidaysInMonth" 
                   :key="h.name" 
-                  class="flex items-start gap-2.5 p-2 bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-700 rounded-xl"
+                  :to="h.url"
+                  class="flex items-center gap-2.5 p-2.5 bg-amber-50/40 dark:bg-amber-950/20 hover:bg-amber-50 dark:hover:bg-amber-950/35 border border-amber-500/15 rounded-xl transition-all"
                 >
-                  <span class="w-7 h-7 rounded-lg bg-red-500/10 text-red-500 font-bold text-xs flex items-center justify-center font-mono shrink-0">
+                  <span class="w-8 h-8 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 font-extrabold text-xs flex items-center justify-center tabular-nums shrink-0">
                     {{ String(h.day).padStart(2, '0') }}
                   </span>
-                  <div>
-                    <h4 class="font-bold text-xs text-slate-800 dark:text-slate-200 leading-snug">{{ h.name }}</h4>
-                    <span class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 block font-medium">{{ h.dateStr }}</span>
+                  <div class="min-w-0">
+                    <h4 class="font-bold text-xs text-slate-800 dark:text-slate-100 leading-snug">{{ h.name }}</h4>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 block leading-snug">{{ h.dateStr }}</span>
                   </div>
-                </div>
+                </NuxtLink>
               </div>
               <div v-else class="text-slate-400 dark:text-slate-500 text-xs text-center py-10 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
                 Không có sự kiện lớn nào được liệt kê trong tháng này.
