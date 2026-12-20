@@ -126,7 +126,7 @@ function isSpecialLunarDay(day) {
 </script>
 
 <template>
-  <div class="glass-panel rounded-3xl p-6 shadow-xl border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-between">
+  <div class="glass-panel rounded-3xl p-4 sm:p-6 shadow-xl border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-between">
     <!-- Header Navigation -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
       
@@ -217,38 +217,38 @@ function isSpecialLunarDay(day) {
             isToday(day.date) && !isActive(day.date) ? 'border-red-500/45 bg-red-50/50 dark:bg-red-900/10' : ''
           ]"
         >
-          <!-- Today Indicator dot -->
-          <div class="absolute top-1 right-1 flex flex-col items-center gap-0.5 pointer-events-none">
+          <!-- Today & Personal Event Indicator dots -->
+          <div class="absolute top-2 right-1.5 sm:top-1.5 sm:right-1.5 flex flex-col items-center gap-0.5 sm:gap-1 pointer-events-none">
             <span 
               v-if="isToday(day.date)" 
-              class="w-1.5 h-1.5 rounded-full bg-red-500"
+              class="w-1 h-1 sm:w-2 sm:h-2 rounded-full bg-red-500"
             ></span>
             <span 
               v-if="getEventsForDate(day.date).length > 0" 
-              class="w-1.5 h-1.5 rounded-full bg-sky-500"
+              class="w-1 h-1 sm:w-2 sm:h-2 rounded-full bg-sky-500"
             ></span>
           </div>
 
           <!-- Solar day -->
-          <div class="text-sm xs:text-base sm:text-lg font-extrabold text-left pl-1 leading-tight">
+          <div class="text-[13px] xs:text-[15px] sm:text-lg font-extrabold text-left pl-0.5 sm:pl-1 leading-tight">
             {{ day.dayNum }}
           </div>
 
-          <!-- Indicators Row -->
-          <div class="absolute bottom-1 left-1 sm:left-1.5 flex items-center gap-0.5 pointer-events-none">
-            <span v-if="day.lunar.isHoliday" class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-rose-500"></span>
-            <span v-if="day.lunar.isHoangDao" class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-emerald-500"></span>
-            <span v-if="day.lunar.isHacDao" class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-slate-400 dark:bg-slate-500"></span>
-          </div>
+          <!-- Bottom Row: Hoang/Hac Dao dot + Lunar day -->
+          <div class="flex items-center justify-between gap-0.5 w-full px-0.5 mt-auto">
+            <div class="flex items-center shrink-0 pointer-events-none">
+              <span v-if="day.lunar.isHoangDao" class="w-1 h-1 sm:w-2 sm:h-2 rounded-full bg-emerald-500"></span>
+              <span v-else-if="day.lunar.isHacDao" class="w-1 h-1 sm:w-2 sm:h-2 rounded-full bg-slate-400 dark:bg-slate-500"></span>
+            </div>
 
-          <!-- Lunar day -->
-          <div 
-            class="text-[10.5px] xs:text-[11.5px] sm:text-xs text-right pr-0.5 font-mono font-bold leading-tight"
-            :class="[
-              isSpecialLunarDay(day) ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-slate-400 dark:text-slate-500'
-            ]"
-          >
-            {{ day.lunar.day === 1 ? `${day.lunar.day}/${day.lunar.month}` : day.lunar.day }}
+            <div 
+              class="text-[9px] sm:text-xs text-right font-bold tabular-nums leading-tight"
+              :class="[
+                isSpecialLunarDay(day) ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500'
+              ]"
+            >
+              {{ day.lunar.day === 1 ? `${day.lunar.day}/${day.lunar.month}` : day.lunar.day }}
+            </div>
           </div>
         </button>
       </div>
@@ -273,7 +273,7 @@ function isSpecialLunarDay(day) {
         <span>Hắc đạo</span>
       </div>
       <div class="flex items-center gap-1">
-        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+        <span class="text-rose-600 dark:text-rose-400 font-extrabold text-[11px] leading-none">25</span>
         <span>Ngày lễ</span>
       </div>
       <div class="flex items-center gap-1">

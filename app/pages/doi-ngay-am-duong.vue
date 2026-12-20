@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { convertSolar2Lunar, convertLunar2Solar, getLunarMonthDays, getYearCanChi, THANG, getLunarDayInfo } from '~/utils/lunar'
+import { convertSolar2Lunar, convertLunar2Solar, getLunarMonthDays, getLunarDayInfo } from '~/utils/lunar'
 
 const router = useRouter()
 
@@ -136,26 +136,18 @@ const conversionResult = computed(() => {
   if (isSolarToLunar.value) {
     return {
       success: true,
-      inDay: solarDay.value,
-      inMonth: solarMonth.value,
-      inYear: solarYear.value,
       outDay: info.lunarDay,
       outMonth: info.lunarMonth,
       outYear: info.lunarYear,
-      isLeap: info.isLeap,
-      formattedDate: `${info.solarYear}-${String(info.solarMonth).padStart(2, '0')}-${String(info.solarDay).padStart(2, '0')}`
+      isLeap: info.isLeap
     }
   } else {
     return {
       success: true,
-      inDay: lunarDay.value,
-      inMonth: lunarMonth.value,
-      inYear: lunarYear.value,
       isLeap: lunarLeap.value,
       outDay: info.solarDay,
       outMonth: info.solarMonth,
-      outYear: info.solarYear,
-      formattedDate: `${info.solarYear}-${String(info.solarMonth).padStart(2, '0')}-${String(info.solarDay).padStart(2, '0')}`
+      outYear: info.solarYear
     }
   }
 })

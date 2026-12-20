@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getLunarDayInfo, convertLunar2Solar, convertSolar2Lunar, getLunarMonthDays, getYearCanChi, THANG, solarHolidays, lunarHolidays } from '~/utils/lunar'
+import { getLunarDayInfo, convertLunar2Solar, convertSolar2Lunar, getLunarMonthDays, solarHolidays, lunarHolidays } from '~/utils/lunar'
 
 const router = useRouter()
 
