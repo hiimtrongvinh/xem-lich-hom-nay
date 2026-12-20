@@ -169,7 +169,7 @@ onUnmounted(() => {
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs"
       @click.self="close"
     >
-      <div class="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-5">
+      <div class="w-full max-w-[468px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-5">
         <!-- Header -->
         <div class="flex items-center justify-between">
           <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
