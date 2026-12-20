@@ -435,25 +435,25 @@ useSeoMeta({
         Sự kiện sắp tới
       </h3>
       
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch">
         <NuxtLink 
           v-for="evt in countdowns.slice(0, 4)" 
           :key="evt.name" 
           :to="evt.url"
           @click="scrollToTop"
-          class="glass-panel glass-panel-hover rounded-2xl p-5 border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[144px] cursor-pointer group"
+          class="glass-panel glass-panel-hover rounded-2xl p-3.5 sm:p-5 border border-slate-200 dark:border-slate-800 flex flex-col justify-between min-h-[120px] sm:min-h-[144px] cursor-pointer group"
         >
           <div class="space-y-1.5">
             <span class="text-xs text-slate-500 dark:text-slate-400 block">
               {{ evt.solarStr }}
             </span>
-            <h4 class="font-bold text-sm sm:text-[15px] text-slate-900 dark:text-slate-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug line-clamp-2">
+            <h4 class="font-bold text-[13px] sm:text-[15px] text-slate-900 dark:text-slate-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug sm:line-clamp-2">
               {{ evt.name }}
             </h4>
           </div>
-          <div class="mt-4 flex items-baseline gap-1.5 text-slate-600 dark:text-slate-400 text-sm font-medium">
+          <div class="mt-3 sm:mt-4 flex items-baseline gap-1.5 text-slate-600 dark:text-slate-400 text-xs sm:text-sm font-medium">
             <span>Còn</span>
-            <span class="text-2xl font-extrabold text-amber-600 dark:text-amber-500 leading-none tabular-nums">{{ evt.daysLeft }}</span>
+            <span class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-500 leading-none tabular-nums">{{ evt.daysLeft }}</span>
             <span>ngày</span>
           </div>
         </NuxtLink>
