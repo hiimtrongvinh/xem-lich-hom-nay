@@ -169,7 +169,7 @@ onUnmounted(() => {
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs"
       @click.self="close"
     >
-      <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-5">
+      <div class="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl p-6 space-y-5">
         <!-- Header -->
         <div class="flex items-center justify-between">
           <h3 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
@@ -270,18 +270,18 @@ onUnmounted(() => {
               </label>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2">
+            <div class="grid gap-3" :class="repeatYearly ? 'grid-cols-2' : 'grid-cols-3'">
+              <div class="flex items-center gap-2.5">
                 <span class="text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Ngày</span>
-                <CustomSelect v-model="day" :options="dayOptions" button-class="w-20 px-2.5 py-2 text-sm font-bold" />
+                <CustomSelect v-model="day" :options="dayOptions" class="flex-1" button-class="w-full px-3 py-2 text-sm font-bold" />
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2.5">
                 <span class="text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Tháng</span>
-                <CustomSelect v-model="month" :options="monthOptions" button-class="w-20 px-2.5 py-2 text-sm font-bold" />
+                <CustomSelect v-model="month" :options="monthOptions" class="flex-1" button-class="w-full px-3 py-2 text-sm font-bold" />
               </div>
-              <div v-if="!repeatYearly" class="flex items-center gap-2">
+              <div v-if="!repeatYearly" class="flex items-center gap-2.5">
                 <span class="text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Năm</span>
-                <CustomSelect v-model="year" :options="yearOptions" button-class="w-24 px-2.5 py-2 text-sm font-bold" />
+                <CustomSelect v-model="year" :options="yearOptions" class="flex-1" button-class="w-full px-3 py-2 text-sm font-bold" />
               </div>
             </div>
           </div>
