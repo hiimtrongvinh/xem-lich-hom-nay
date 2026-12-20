@@ -191,7 +191,7 @@ function handleSaveEvent(payload) {
               <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">{{ evt.title }}</span>
             </div>
             <span class="text-[10.5px] font-medium text-sky-700 dark:text-sky-300 shrink-0">
-              {{ evt.calendarType === 'lunar' ? 'Âm' : 'Dương' }}{{ evt.repeatYearly ? ' · Hàng năm' : '' }}
+              {{ evt.calendarType === 'lunar' ? 'Âm lịch' : 'Dương lịch' }}{{ evt.repeatYearly ? ' · Hàng năm' : '' }}
             </span>
           </button>
         </div>

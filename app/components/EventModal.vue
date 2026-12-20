@@ -221,18 +221,18 @@ onUnmounted(() => {
                 <button
                   type="button"
                   @click="switchCalendarType('solar')"
-                  class="py-1.5 rounded-lg text-xs font-bold transition-all"
+                  class="py-1.5 px-1 rounded-lg text-xs font-bold transition-all whitespace-nowrap"
                   :class="calendarType === 'solar' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400'"
                 >
-                  Dương
+                  Dương lịch
                 </button>
                 <button
                   type="button"
                   @click="switchCalendarType('lunar')"
-                  class="py-1.5 rounded-lg text-xs font-bold transition-all"
+                  class="py-1.5 px-1 rounded-lg text-xs font-bold transition-all whitespace-nowrap"
                   :class="calendarType === 'lunar' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400'"
                 >
-                  Âm
+                  Âm lịch
                 </button>
               </div>
             </div>
