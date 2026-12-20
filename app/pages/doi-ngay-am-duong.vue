@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { convertSolar2Lunar, convertLunar2Solar, getYearCanChi, THANG, getLunarDayInfo } from '~/utils/lunar'
+import { convertSolar2Lunar, convertLunar2Solar, getLunarMonthDays, getYearCanChi, THANG, getLunarDayInfo } from '~/utils/lunar'
 
 const router = useRouter()
 
@@ -60,10 +60,17 @@ const solarDayOptions = computed(() => {
     value: i + 1
   }))
 })
-const lunarDayOptions = Array.from({ length: 30 }, (_, i) => ({
-  label: String(i + 1).padStart(2, '0'),
-  value: i + 1
-}))
+const lunarMonthDays = computed(() => {
+  return getLunarMonthDays(lunarMonth.value, lunarYear.value, lunarLeap.value ? 1 : 0)
+})
+const lunarDayOptions = computed(() => {
+  const isShort = lunarMonthDays.value === 29
+  return Array.from({ length: 30 }, (_, i) => ({
+    label: String(i + 1).padStart(2, '0'),
+    value: i + 1,
+    disabled: isShort && i + 1 === 30
+  }))
+})
 const monthOptions = Array.from({ length: 12 }, (_, i) => ({
   label: String(i + 1).padStart(2, '0'),
   value: i + 1
@@ -74,6 +81,12 @@ watch([solarMonth, solarYear], ([newM, newY]) => {
   const maxDays = new Date(newY, newM, 0).getDate()
   if (solarDay.value > maxDays) {
     solarDay.value = maxDays
+  }
+})
+
+watch([lunarMonth, lunarYear, lunarLeap], () => {
+  if (lunarMonthDays.value === 29 && lunarDay.value > 29) {
+    lunarDay.value = 29
   }
 })
 
@@ -208,10 +221,18 @@ useSeoMeta({
             <div class="space-y-8 pt-1">
             <!-- Input Section -->
             <div class="space-y-3">
-              <div class="flex items-center justify-between gap-4">
-                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
-                  Chọn ngày {{ isSolarToLunar ? 'dương lịch' : 'âm lịch' }}
-                </h2>
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <div class="flex items-center gap-2.5">
+                  <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
+                    Chọn ngày {{ isSolarToLunar ? 'dương lịch' : 'âm lịch' }}
+                  </h2>
+                  <span
+                    v-if="!isSolarToLunar && lunarMonthDays === 29"
+                    class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                  >
+                    Tháng thiếu (29 ngày)
+                  </span>
+                </div>
                 <label v-if="!isSolarToLunar" for="lunar-leap-chk" class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 select-none cursor-pointer font-medium">
                   <input 
                     type="checkbox" 
@@ -349,7 +370,7 @@ useSeoMeta({
       <div class="space-y-4 text-[13.5px] sm:text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
         <p>
           Đây là ngày <strong>{{ targetLunarInfo.solarDay }} tháng {{ targetLunarInfo.solarMonth }} năm {{ targetLunarInfo.solarYear }}</strong> dương lịch, 
-          tức ngày <strong>{{ targetLunarInfo.lunarDay }} tháng {{ targetLunarInfo.lunarMonth }}</strong> âm lịch (ngày {{ targetLunarInfo.monthName }}), 
+          tức ngày <strong>{{ targetLunarInfo.lunarDay }} {{ targetLunarInfo.monthName.replace(/^Tháng/, 'tháng') }}</strong> âm lịch, 
           thuộc ngày <strong>{{ targetLunarInfo.dayCanChi }}</strong>, tháng <strong>{{ targetLunarInfo.monthCanChi }}</strong>, năm <strong>{{ targetLunarInfo.yearCanChi }}</strong>. 
           Đây cũng là ngày <strong>{{ targetLunarInfo.dayType.toLowerCase() }}</strong>, 
           <span v-if="targetLunarInfo.isHoangDao">quý bản mệnh nên ưu tiên tiến hành các công việc quan trọng như khởi công, động thổ, ký kết hay cưới hỏi để thu hút cát khí tốt lành.</span>

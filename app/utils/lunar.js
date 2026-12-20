@@ -174,11 +174,9 @@ export function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
 	return [lunarDay, lunarMonth, lunarYear, lunarLeap, dayNumber];
 }
 
-/**
- * Convert a lunar date to the corresponding solar date
- */
-export function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap, timeZone = 7) {
-	var k, a11, b11, off, leapOff, leapMonth, monthStart;
+function getLunarMonthRange(lunarMonth, lunarYear, lunarLeap = 0, timeZone = 7) {
+	var k, a11, b11, off, leapOff, leapMonth, monthStart, nextMonthStart;
+	if (lunarMonth < 1 || lunarMonth > 12) return null;
 	if (lunarMonth < 11) {
 		a11 = getLunarMonth11(lunarYear - 1, timeZone);
 		b11 = getLunarMonth11(lunarYear, timeZone);
@@ -198,13 +196,38 @@ export function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap, t
 			leapMonth += 12;
 		}
 		if (lunarLeap != 0 && lunarMonth != leapMonth) {
-			return new Array(0, 0, 0);
+			return null;
 		} else if (lunarLeap != 0 || off >= leapOff) {
 			off += 1;
 		}
+	} else if (lunarLeap != 0) {
+		return null;
 	}
 	monthStart = getNewMoonDay(k + off, timeZone);
-	return jdToDate(monthStart + lunarDay - 1);
+	nextMonthStart = getNewMoonDay(k + off + 1, timeZone);
+	return {
+		monthStart,
+		length: nextMonthStart - monthStart
+	};
+}
+
+/**
+ * Get the number of days (29 or 30) in a given lunar month, or 0 if invalid leap month
+ */
+export function getLunarMonthDays(lunarMonth, lunarYear, lunarLeap = 0, timeZone = 7) {
+	const range = getLunarMonthRange(lunarMonth, lunarYear, lunarLeap, timeZone);
+	return range ? range.length : 0;
+}
+
+/**
+ * Convert a lunar date to the corresponding solar date
+ */
+export function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap, timeZone = 7) {
+	const range = getLunarMonthRange(lunarMonth, lunarYear, lunarLeap, timeZone);
+	if (!range || lunarDay < 1 || lunarDay > range.length) {
+		return new Array(0, 0, 0);
+	}
+	return jdToDate(range.monthStart + lunarDay - 1);
 }
 
 export const TUAN = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
@@ -270,6 +293,9 @@ export function getLunarDayInfo(solarDate, timeZone = 7) {
 		.filter(Boolean)
 		.join(' ');
 
+	const lunarMonthDays = getLunarMonthDays(lmm, lyy, leap, timeZone);
+	const isShortLunarMonth = lunarMonthDays === 29;
+
 	return {
 		solarDay: dd,
 		solarMonth: mm,
@@ -279,6 +305,8 @@ export function getLunarDayInfo(solarDate, timeZone = 7) {
 		lunarMonth: lmm,
 		lunarYear: lyy,
 		isLeap: leap === 1,
+		lunarMonthDays,
+		isShortLunarMonth,
 		monthName,
 		yearCanChi,
 		monthCanChi,

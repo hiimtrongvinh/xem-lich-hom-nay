@@ -1,5 +1,5 @@
 import { onMounted } from 'vue'
-import { convertSolar2Lunar, convertLunar2Solar } from '~/utils/lunar'
+import { convertSolar2Lunar, convertLunar2Solar, getLunarMonthDays } from '~/utils/lunar'
 
 const STORAGE_KEY = 'xem-lich-personal-events'
 
@@ -62,15 +62,20 @@ export function usePersonalEvents() {
 
     return events.value.filter((evt) => {
       if (evt.calendarType === 'solar') {
-        const matchDayMonth = evt.day === sDay && evt.month === sMonth
-        return evt.repeatYearly ? matchDayMonth : matchDayMonth && evt.year === sYear
-      } else {
-        const matchDayMonth = evt.day === lDay && evt.month === lMonth
-        if (!matchDayMonth) return false
-        if (evt.repeatYearly) {
-          return evt.isLeap ? isLunarLeap : !isLunarLeap
+        if (evt.month !== sMonth) return false
+        if (!evt.repeatYearly) {
+          return evt.day === sDay && evt.year === sYear
         }
-        return evt.year === lYear && Boolean(evt.isLeap) === isLunarLeap
+        const monthDays = new Date(sYear, sMonth, 0).getDate()
+        return sDay === Math.min(evt.day, monthDays)
+      } else {
+        if (evt.month !== lMonth) return false
+        if (!evt.repeatYearly) {
+          return evt.day === lDay && evt.year === lYear && Boolean(evt.isLeap) === isLunarLeap
+        }
+        if (Boolean(evt.isLeap) !== isLunarLeap) return false
+        const monthDays = getLunarMonthDays(lMonth, lYear, lLeap)
+        return monthDays > 0 && lDay === Math.min(evt.day, monthDays)
       }
     })
   }
@@ -93,13 +98,10 @@ export function usePersonalEvents() {
       }
       for (let offset = 0; offset <= 4; offset++) {
         const y = startYear + offset
-        const candidate = new Date(y, evt.month - 1, evt.day)
-        if (
-          candidate.getFullYear() === y &&
-          candidate.getMonth() === evt.month - 1 &&
-          candidate.getDate() === evt.day &&
-          candidate >= base
-        ) {
+        const monthDays = new Date(y, evt.month, 0).getDate()
+        const effectiveDay = Math.min(evt.day, monthDays)
+        const candidate = new Date(y, evt.month - 1, effectiveDay)
+        if (candidate >= base) {
           return candidate
         }
       }
@@ -112,9 +114,12 @@ export function usePersonalEvents() {
         const target = new Date(res[2], res[1] - 1, res[0])
         return target >= base ? target : null
       }
-      for (let offset = -1; offset <= 2; offset++) {
+      for (let offset = -1; offset <= 5; offset++) {
         const lYear = startYear + offset
-        const res = convertLunar2Solar(evt.day, evt.month, lYear, leapFlag)
+        const monthDays = getLunarMonthDays(evt.month, lYear, leapFlag)
+        if (monthDays === 0) continue
+        const effectiveDay = Math.min(evt.day, monthDays)
+        const res = convertLunar2Solar(effectiveDay, evt.month, lYear, leapFlag)
         if (res[0] !== 0) {
           const candidate = new Date(res[2], res[1] - 1, res[0])
           if (candidate >= base) return candidate

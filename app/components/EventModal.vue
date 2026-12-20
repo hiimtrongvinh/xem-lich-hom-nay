@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
-import { convertSolar2Lunar, convertLunar2Solar } from '~/utils/lunar'
+import { convertSolar2Lunar, convertLunar2Solar, getLunarMonthDays } from '~/utils/lunar'
 
 const props = defineProps({
   modelValue: {
@@ -75,16 +75,26 @@ function switchCalendarType(type) {
   }
 }
 
+const lunarMonthDays = computed(() => {
+  if (calendarType.value !== 'lunar' || repeatYearly.value) return 30
+  return getLunarMonthDays(month.value, year.value, isLeap.value ? 1 : 0)
+})
+
 const dayOptions = computed(() => {
-  const maxDays =
-    calendarType.value === 'solar'
-      ? repeatYearly.value
-        ? new Date(2024, month.value, 0).getDate() // allow Feb 29 for yearly solar birthdays
-        : new Date(year.value, month.value, 0).getDate()
-      : 30
-  return Array.from({ length: maxDays }, (_, i) => ({
+  if (calendarType.value === 'solar') {
+    const maxDays = repeatYearly.value
+      ? new Date(2024, month.value, 0).getDate()
+      : new Date(year.value, month.value, 0).getDate()
+    return Array.from({ length: maxDays }, (_, i) => ({
+      label: String(i + 1).padStart(2, '0'),
+      value: i + 1
+    }))
+  }
+  const isShort = !repeatYearly.value && lunarMonthDays.value === 29
+  return Array.from({ length: 30 }, (_, i) => ({
     label: String(i + 1).padStart(2, '0'),
-    value: i + 1
+    value: i + 1,
+    disabled: isShort && i + 1 === 30
   }))
 })
 
@@ -95,13 +105,13 @@ const monthOptions = Array.from({ length: 12 }, (_, i) => ({
 
 const yearOptions = Array.from({ length: 101 }, (_, i) => 1970 + i)
 
-watch([month, year, calendarType, repeatYearly], () => {
+watch([month, year, calendarType, repeatYearly, isLeap], () => {
   const maxDays =
     calendarType.value === 'solar'
       ? repeatYearly.value
         ? new Date(2024, month.value, 0).getDate()
         : new Date(year.value, month.value, 0).getDate()
-      : 30
+      : (!repeatYearly.value && lunarMonthDays.value === 29 ? 29 : 30)
   if (day.value > maxDays) {
     day.value = maxDays
   }
@@ -253,9 +263,17 @@ onUnmounted(() => {
           <!-- Chọn Ngày / Tháng (/ Năm) -->
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                Thời gian ({{ calendarType === 'solar' ? 'Dương lịch' : 'Âm lịch' }})
-              </span>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                  Thời gian ({{ calendarType === 'solar' ? 'Dương lịch' : 'Âm lịch' }})
+                </span>
+                <span
+                  v-if="calendarType === 'lunar' && !repeatYearly && lunarMonthDays === 29"
+                  class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                >
+                  Tháng thiếu (29 ngày)
+                </span>
+              </div>
               <label v-if="calendarType === 'lunar'" for="modal-leap-chk" class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 select-none cursor-pointer font-medium">
                 <input id="modal-leap-chk" v-model="isLeap" type="checkbox" class="sr-only" />
                 <span
@@ -270,18 +288,30 @@ onUnmounted(() => {
               </label>
             </div>
 
-            <div class="grid gap-3" :class="repeatYearly ? 'grid-cols-2' : 'grid-cols-3'">
-              <div class="flex items-center gap-2.5">
-                <span class="text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Ngày</span>
-                <CustomSelect v-model="day" :options="dayOptions" class="flex-1" button-class="w-full px-3 py-2 text-sm font-bold" />
+            <div class="grid grid-cols-3 gap-2.5 sm:flex sm:items-center sm:justify-between sm:gap-3">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                <span class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Ngày</span>
+                <CustomSelect v-model="day" :options="dayOptions" class="w-full sm:w-auto" button-class="w-full sm:w-[70px] px-2 py-2 text-sm font-bold" />
               </div>
-              <div class="flex items-center gap-2.5">
-                <span class="text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Tháng</span>
-                <CustomSelect v-model="month" :options="monthOptions" class="flex-1" button-class="w-full px-3 py-2 text-sm font-bold" />
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                <span class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Tháng</span>
+                <CustomSelect v-model="month" :options="monthOptions" class="w-full sm:w-auto" button-class="w-full sm:w-[70px] px-2 py-2 text-sm font-bold" />
               </div>
-              <div v-if="!repeatYearly" class="flex items-center gap-2.5">
-                <span class="text-sm text-slate-600 dark:text-slate-300 font-medium shrink-0">Năm</span>
-                <CustomSelect v-model="year" :options="yearOptions" class="flex-1" button-class="w-full px-3 py-2 text-sm font-bold" />
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                <span
+                  class="text-xs sm:text-sm font-medium shrink-0 transition-colors"
+                  :class="repeatYearly ? 'text-slate-400 dark:text-slate-600' : 'text-slate-600 dark:text-slate-300'"
+                >
+                  Năm
+                </span>
+                <CustomSelect
+                  v-model="year"
+                  :options="yearOptions"
+                  :disabled="repeatYearly"
+                  empty-when-disabled
+                  class="w-full sm:w-auto"
+                  button-class="w-full sm:w-[92px] px-2 py-2 text-sm font-bold"
+                />
               </div>
             </div>
           </div>

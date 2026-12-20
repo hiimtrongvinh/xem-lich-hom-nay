@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getLunarDayInfo, convertLunar2Solar, convertSolar2Lunar, getYearCanChi, THANG, solarHolidays, lunarHolidays } from '~/utils/lunar'
+import { getLunarDayInfo, convertLunar2Solar, convertSolar2Lunar, getLunarMonthDays, getYearCanChi, THANG, solarHolidays, lunarHolidays } from '~/utils/lunar'
 
 const router = useRouter()
 
@@ -69,13 +69,24 @@ watch(isSolarToLunar, (newMode) => {
   syncQuickConvToToday(newMode)
 })
 
+const convLunarMonthDays = computed(() => {
+  if (isSolarToLunar.value) return 0
+  return getLunarMonthDays(convMonth.value, convYear.value, 0)
+})
+
 const convDayOptions = computed(() => {
-  const daysInMonth = isSolarToLunar.value
-    ? new Date(convYear.value, convMonth.value, 0).getDate()
-    : 30
-  return Array.from({ length: daysInMonth }, (_, i) => ({
+  if (isSolarToLunar.value) {
+    const daysInMonth = new Date(convYear.value, convMonth.value, 0).getDate()
+    return Array.from({ length: daysInMonth }, (_, i) => ({
+      label: String(i + 1).padStart(2, '0'),
+      value: i + 1
+    }))
+  }
+  const isShort = convLunarMonthDays.value === 29
+  return Array.from({ length: 30 }, (_, i) => ({
     label: String(i + 1).padStart(2, '0'),
-    value: i + 1
+    value: i + 1,
+    disabled: isShort && i + 1 === 30
   }))
 })
 const monthOptions = Array.from({ length: 12 }, (_, i) => ({
@@ -85,7 +96,9 @@ const monthOptions = Array.from({ length: 12 }, (_, i) => ({
 const yearOptions = Array.from({ length: 101 }, (_, i) => 1970 + i)
 
 watch([convMonth, convYear, isSolarToLunar], ([newM, newY, solarMode]) => {
-  const maxDays = solarMode ? new Date(newY, newM, 0).getDate() : 30
+  const maxDays = solarMode
+    ? new Date(newY, newM, 0).getDate()
+    : (convLunarMonthDays.value === 29 ? 29 : 30)
   if (convDay.value > maxDays) {
     convDay.value = maxDays
   }
@@ -214,8 +227,7 @@ const countdowns = computed(() => {
 
   const personal = getUpcomingPersonalEvents(today)
   const merged = [...personal, ...results].sort((a, b) => a.daysLeft - b.daysLeft)
-  const limit = personal.length > 0 ? Math.max(4, Math.min(8, personal.length + 4)) : 4
-  return merged.slice(0, limit)
+  return merged.slice(0, 4)
 })
 
 function scrollToTop() {
@@ -269,7 +281,7 @@ useSeoMeta({
       <div class="space-y-4 text-[13.5px] sm:text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
         <p>
           Đây là ngày <strong>{{ activeLunarInfo.solarDay }} tháng {{ activeLunarInfo.solarMonth }} năm {{ activeLunarInfo.solarYear }}</strong> dương lịch, 
-          tức ngày <strong>{{ activeLunarInfo.lunarDay }} tháng {{ activeLunarInfo.lunarMonth }}</strong> âm lịch (ngày {{ activeLunarInfo.monthName }}), 
+          tức ngày <strong>{{ activeLunarInfo.lunarDay }} {{ activeLunarInfo.monthName.replace(/^Tháng/, 'tháng') }}</strong> âm lịch, 
           thuộc ngày <strong>{{ activeLunarInfo.dayCanChi }}</strong>, tháng <strong>{{ activeLunarInfo.monthCanChi }}</strong>, năm <strong>{{ activeLunarInfo.yearCanChi }}</strong>. 
           Đây cũng là ngày <strong>{{ activeLunarInfo.dayType.toLowerCase() }}</strong>, 
           <span v-if="activeLunarInfo.isHoangDao">quý bản mệnh nên ưu tiên tiến hành các công việc quan trọng như khởi công, động thổ, ký kết hay cưới hỏi để thu hút cát khí tốt lành.</span>
@@ -304,9 +316,17 @@ useSeoMeta({
           <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Đổi ngày âm dương nhanh
           </h3>
-          <span class="hidden lg:inline text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">
-            {{ isSolarToLunar ? 'Dương lịch' : 'Âm lịch' }}
-          </span>
+          <div class="hidden lg:flex items-center gap-2.5">
+            <span
+              v-if="!isSolarToLunar && convLunarMonthDays === 29"
+              class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap"
+            >
+              Tháng thiếu (29 ngày)
+            </span>
+            <span class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 whitespace-nowrap">
+              {{ isSolarToLunar ? 'Dương lịch' : 'Âm lịch' }}
+            </span>
+          </div>
         </div>
 
         <!-- Mobile/Tablet 2-way switcher -->
@@ -361,9 +381,17 @@ useSeoMeta({
         
         <!-- Cột 1: Chọn ngày -->
         <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-center lg:justify-between gap-2 sm:gap-x-4 sm:gap-y-2.5 w-full">
-          <span class="text-sm sm:text-base font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
-            Chọn ngày:
-          </span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm sm:text-base font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              Chọn ngày:
+            </span>
+            <span
+              v-if="!isSolarToLunar && convLunarMonthDays === 29"
+              class="lg:hidden text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap"
+            >
+              Tháng thiếu (29 ngày)
+            </span>
+          </div>
           <div class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-4 sm:gap-y-2.5 w-full sm:w-auto">
             <!-- Ngày -->
             <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
@@ -489,35 +517,36 @@ useSeoMeta({
               <span class="text-xs text-slate-500 dark:text-slate-400 truncate">
                 {{ evt.solarStr }}
               </span>
-              <div v-if="evt.isPersonal" class="flex items-center gap-1 shrink-0">
-                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300">
-                  Cá nhân
-                </span>
-                <button
-                  type="button"
-                  title="Chỉnh sửa sự kiện"
-                  @click.prevent.stop="openEditEventModal(evt.rawEvent)"
-                  class="w-5 h-5 rounded-md text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10 flex items-center justify-center transition-colors"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
-                  </svg>
-                </button>
-              </div>
+              <span v-if="evt.isPersonal" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 shrink-0">
+                Cá nhân
+              </span>
             </div>
             <h4 class="font-bold text-[13px] sm:text-[15px] text-slate-900 dark:text-slate-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug sm:line-clamp-2">
               {{ evt.name }}
             </h4>
           </div>
-          <div class="mt-3 sm:mt-4 flex items-baseline gap-1.5 text-slate-600 dark:text-slate-400 text-xs sm:text-sm font-medium">
-            <template v-if="evt.daysLeft === 0">
-              <span class="text-base sm:text-lg font-extrabold text-sky-600 dark:text-sky-400">Hôm nay</span>
-            </template>
-            <template v-else>
-              <span>Còn</span>
-              <span class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-500 leading-none tabular-nums">{{ evt.daysLeft }}</span>
-              <span>ngày</span>
-            </template>
+          <div class="mt-3 sm:mt-4 flex items-baseline justify-between gap-2">
+            <div class="flex items-baseline gap-1.5 text-slate-600 dark:text-slate-400 text-xs sm:text-sm font-medium">
+              <template v-if="evt.daysLeft === 0">
+                <span class="text-base sm:text-lg font-extrabold text-sky-600 dark:text-sky-400">Hôm nay</span>
+              </template>
+              <template v-else>
+                <span>Còn</span>
+                <span class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-500 leading-none tabular-nums">{{ evt.daysLeft }}</span>
+                <span>ngày</span>
+              </template>
+            </div>
+            <button
+              v-if="evt.isPersonal"
+              type="button"
+              title="Chỉnh sửa sự kiện"
+              @click.prevent.stop="openEditEventModal(evt.rawEvent)"
+              class="w-6 h-6 rounded-lg text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:bg-sky-500/10 flex items-center justify-center transition-colors shrink-0 self-end"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z" />
+              </svg>
+            </button>
           </div>
         </NuxtLink>
       </div>

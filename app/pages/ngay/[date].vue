@@ -81,14 +81,14 @@ function handleSelectDate(newDate) {
         <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Luận giải chi tiết ngày {{ activeLunarInfo.solarDay }}/{{ activeLunarInfo.solarMonth }}/{{ activeLunarInfo.solarYear }}
         </h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Thông tin lịch pháp & phong thủy tham khảo</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Thông tin lịch pháp & phong thủy tham khảo</p>
       </div>
 
       <div class="space-y-4 text-[13.5px] sm:text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
         <!-- Đoạn 1: Dương lịch, âm lịch, can chi, cát hung -->
         <p>
           Đây là ngày <strong>{{ activeLunarInfo.solarDay }} tháng {{ activeLunarInfo.solarMonth }} năm {{ activeLunarInfo.solarYear }}</strong> dương lịch, 
-          tức ngày <strong>{{ activeLunarInfo.lunarDay }} tháng {{ activeLunarInfo.lunarMonth }}</strong> âm lịch (ngày {{ activeLunarInfo.monthName }}), 
+          tức ngày <strong>{{ activeLunarInfo.lunarDay }} {{ activeLunarInfo.monthName.replace(/^Tháng/, 'tháng') }}</strong> âm lịch, 
           thuộc ngày <strong>{{ activeLunarInfo.dayCanChi }}</strong>, tháng <strong>{{ activeLunarInfo.monthCanChi }}</strong>, năm <strong>{{ activeLunarInfo.yearCanChi }}</strong>. 
           Đây cũng là ngày <strong>{{ activeLunarInfo.dayType.toLowerCase() }}</strong>, 
           <span v-if="activeLunarInfo.isHoangDao">quý bản mệnh nên ưu tiên tiến hành các công việc quan trọng như khởi công, động thổ, ký kết hay cưới hỏi để thu hút cát khí tốt lành.</span>

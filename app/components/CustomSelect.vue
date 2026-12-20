@@ -17,6 +17,14 @@ const props = defineProps({
   align: {
     type: String,
     default: 'center'
+  },
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+  emptyWhenDisabled: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -29,9 +37,9 @@ const menuRef = ref(null)
 const normalizedOptions = computed(() => {
   return props.options.map((opt) => {
     if (typeof opt === 'object' && opt !== null) {
-      return { label: String(opt.label), value: opt.value }
+      return { label: String(opt.label), value: opt.value, disabled: Boolean(opt.disabled) }
     }
-    return { label: String(opt), value: opt }
+    return { label: String(opt), value: opt, disabled: false }
   })
 })
 
@@ -41,6 +49,7 @@ const selectedLabel = computed(() => {
 })
 
 async function toggle() {
+  if (props.disabled) return
   isOpen.value = !isOpen.value
   if (isOpen.value) {
     await nextTick()
@@ -85,14 +94,18 @@ onUnmounted(() => {
   <div ref="containerRef" class="relative inline-block">
     <button
       type="button"
+      :disabled="disabled"
       @click="toggle"
       :class="[
-        'bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500/60 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all cursor-pointer flex items-center justify-between gap-1.5',
+        'border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none transition-all flex items-center justify-between gap-1.5',
+        disabled
+          ? 'bg-slate-100 dark:bg-slate-800/60 opacity-60 cursor-not-allowed'
+          : 'bg-slate-50 dark:bg-slate-800/80 hover:border-amber-400 dark:hover:border-amber-500/60 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 cursor-pointer',
         isOpen ? 'border-amber-500 ring-2 ring-amber-500/20' : '',
         buttonClass
       ]"
     >
-      <span :class="['flex-1 truncate', align === 'center' ? 'text-center' : 'text-left']">{{ selectedLabel }}</span>
+      <span :class="['flex-1 truncate', align === 'center' ? 'text-center' : 'text-left']">{{ disabled && emptyWhenDisabled ? '\u00A0' : selectedLabel }}</span>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
@@ -115,13 +128,16 @@ onUnmounted(() => {
         v-for="opt in normalizedOptions"
         :key="opt.value"
         type="button"
+        :disabled="opt.disabled"
         :data-selected="opt.value === modelValue ? 'true' : undefined"
-        @click="selectOption(opt.value)"
+        @click="!opt.disabled && selectOption(opt.value)"
         :class="[
           'w-full px-2.5 py-1.5 text-sm transition-colors text-center block',
-          opt.value === modelValue
-            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400 font-bold'
-            : 'text-slate-700 dark:text-slate-300 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-300 font-medium'
+          opt.disabled
+            ? 'text-slate-300 dark:text-slate-600 line-through cursor-not-allowed'
+            : opt.value === modelValue
+              ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400 font-bold'
+              : 'text-slate-700 dark:text-slate-300 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-300 font-medium'
         ]"
       >
         {{ opt.label }}
