@@ -10,10 +10,11 @@
 
 ## Tính năng chính
 
-- **Trang chủ (`/`)**: Xem nhanh thông tin ngày hôm nay (Dương lịch, Âm lịch, Can Chi, Giờ Hoàng Đạo), lịch tháng trực quan và đếm ngược các ngày lễ sắp tới.
-- **Lịch tháng (`/thang/[month]`)**: Tổng hợp lịch Âm – Dương theo tháng và đánh dấu các ngày lễ, sự kiện nổi bật.
-- **Chi tiết ngày (`/ngay/[date]`)**: Tra cứu thông tin chi tiết theo từng ngày cụ thể.
-- **Đổi ngày Âm – Dương (`/doi-ngay-am-duong`)**: Quy đổi hai chiều giữa Dương lịch và Âm lịch (hỗ trợ cả tháng nhuận).
+- **Trang chủ (`/`)**: Xem nhanh thông tin ngày hôm nay (Dương lịch, Âm lịch, Can Chi, Giờ Hoàng Đạo), lịch tháng trực quan, công cụ đổi ngày nhanh và đếm ngược các ngày lễ / sự kiện sắp tới.
+- **Sự kiện cá nhân (`localStorage`)**: Thêm, sửa, xóa sự kiện cá nhân (sinh nhật, ngày giỗ, nhắc việc) theo Dương lịch hoặc Âm lịch; hỗ trợ lặp lại hàng năm (tự động xử lý tháng thiếu 29 ngày và ngày 29/02 năm nhuận) và đồng bộ đếm ngược.
+- **Lịch tháng (`/thang/[month]`)**: Tổng hợp lịch Âm – Dương theo tháng, ngày Hoàng Đạo / Hắc Đạo và đánh dấu các ngày lễ, sự kiện nổi bật.
+- **Chi tiết ngày (`/ngay/[date]`)**: Tra cứu thông tin chi tiết và luận giải theo từng ngày cụ thể.
+- **Đổi ngày Âm – Dương (`/doi-ngay-am-duong`)**: Quy đổi hai chiều giữa Dương lịch và Âm lịch (hỗ trợ tháng nhuận và nhận diện tháng thiếu 29 ngày).
 - **Cẩm nang (`/cam-nang`)**: Giao diện tổng hợp kiến thức lịch pháp, phong thủy và phong tục truyền thống *(đang hoàn thiện dữ liệu bài viết tĩnh)*.
 - **Light / Dark Mode**: Chuyển đổi giao diện sáng/tối mượt mà với TailwindCSS (`darkMode: 'class'`).
 
@@ -37,8 +38,12 @@
 │   ├── assets/css/
 │   │   └── main.css            # Global styles & Tailwind directives
 │   ├── components/
-│   │   ├── CalendarBlock.vue   # Block hiển thị thông tin lịch ngày
-│   │   └── CalendarGrid.vue    # Lưới lịch tháng Âm - Dương
+│   │   ├── CalendarBlock.vue   # Block hiển thị thông tin lịch ngày & sự kiện cá nhân
+│   │   ├── CalendarGrid.vue    # Lưới lịch tháng Âm - Dương
+│   │   ├── CustomSelect.vue    # Dropdown chọn ngày/tháng/năm đồng bộ theme
+│   │   └── EventModal.vue      # Modal thêm / sửa sự kiện cá nhân
+│   ├── composables/
+│   │   └── usePersonalEvents.js # Quản lý sự kiện cá nhân (localStorage & lặp hàng năm)
 │   ├── pages/
 │   │   ├── index.vue           # Trang chủ
 │   │   ├── doi-ngay-am-duong.vue

@@ -214,14 +214,14 @@ onUnmounted(() => {
           </div>
 
           <!-- Loại lịch & Kiểu lặp -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="space-y-1.5">
+          <div class="flex items-start gap-2 sm:grid sm:grid-cols-2 sm:gap-3">
+            <div class="flex-auto min-w-0 space-y-1.5">
               <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 block">Loại lịch</span>
-              <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-1">
+              <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 flex gap-0.5 sm:gap-1">
                 <button
                   type="button"
                   @click="switchCalendarType('solar')"
-                  class="py-1.5 px-1 rounded-lg text-xs font-bold transition-all whitespace-nowrap"
+                  class="flex-auto py-1.5 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap"
                   :class="calendarType === 'solar' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400'"
                 >
                   Dương lịch
@@ -229,7 +229,7 @@ onUnmounted(() => {
                 <button
                   type="button"
                   @click="switchCalendarType('lunar')"
-                  class="py-1.5 px-1 rounded-lg text-xs font-bold transition-all whitespace-nowrap"
+                  class="flex-auto py-1.5 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap"
                   :class="calendarType === 'lunar' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400'"
                 >
                   Âm lịch
@@ -237,13 +237,13 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <div class="space-y-1.5">
+            <div class="flex-auto min-w-0 space-y-1.5">
               <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 block">Lặp lại</span>
-              <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-1">
+              <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 flex gap-0.5 sm:gap-1">
                 <button
                   type="button"
                   @click="repeatYearly = true"
-                  class="py-1.5 rounded-lg text-xs font-bold transition-all"
+                  class="flex-auto py-1.5 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap"
                   :class="repeatYearly ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400'"
                 >
                   Hàng năm
@@ -251,7 +251,7 @@ onUnmounted(() => {
                 <button
                   type="button"
                   @click="repeatYearly = false"
-                  class="py-1.5 rounded-lg text-xs font-bold transition-all"
+                  class="flex-auto py-1.5 px-1.5 sm:px-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap"
                   :class="!repeatYearly ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400'"
                 >
                   Một lần
@@ -262,22 +262,30 @@ onUnmounted(() => {
 
           <!-- Chọn Ngày / Tháng (/ Năm) -->
           <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                  Thời gian ({{ calendarType === 'solar' ? 'Dương lịch' : 'Âm lịch' }})
-                </span>
-                <span
-                  v-if="calendarType === 'lunar' && !repeatYearly && lunarMonthDays === 29"
-                  class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
-                >
-                  Tháng thiếu (29 ngày)
-                </span>
-              </div>
-              <label v-if="calendarType === 'lunar'" for="modal-leap-chk" class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 select-none cursor-pointer font-medium">
+            <div
+              class="flex items-center justify-between gap-x-2 gap-y-1.5"
+              :class="calendarType === 'lunar' && !repeatYearly && lunarMonthDays === 29 ? 'flex-wrap sm:flex-nowrap' : ''"
+            >
+              <span
+                class="text-sm font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap"
+                :class="calendarType === 'lunar' && !repeatYearly && lunarMonthDays === 29 ? 'w-full sm:w-auto' : ''"
+              >
+                Thời gian ({{ calendarType === 'solar' ? 'Dương lịch' : 'Âm lịch' }})
+              </span>
+              <span
+                v-if="calendarType === 'lunar' && !repeatYearly && lunarMonthDays === 29"
+                class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap sm:mr-auto"
+              >
+                Tháng thiếu (29 ngày)
+              </span>
+              <label
+                v-if="calendarType === 'lunar'"
+                for="modal-leap-chk"
+                class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 select-none cursor-pointer font-medium whitespace-nowrap"
+              >
                 <input id="modal-leap-chk" v-model="isLeap" type="checkbox" class="sr-only" />
                 <span
-                  class="w-4 h-4 rounded border flex items-center justify-center transition-all"
+                  class="w-4 h-4 rounded border flex items-center justify-center transition-all shrink-0"
                   :class="isLeap ? 'bg-amber-500 border-amber-500 text-white' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'"
                 >
                   <svg v-if="isLeap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3 h-3">
