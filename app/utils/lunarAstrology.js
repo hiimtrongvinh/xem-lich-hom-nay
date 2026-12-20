@@ -33,7 +33,7 @@ export function isHoangDaoDay(lLunarMonth, dayChiIndex) {
 		[0, 1, 5, 7],      // Tháng 1, 7: Tý, Sửu, Tị, Mùi
 		[2, 3, 7, 9],      // Tháng 2, 8: Dần, Mão, Mùi, Dậu
 		[4, 5, 9, 11],     // Tháng 3, 9: Thìn, Tị, Dậu, Hợi
-		[6, 7, 1, 9],      // Tháng 4, 10: Ngọ, Mùi, Sửu, Dậu
+		[6, 7, 11, 1],     // Tháng 4, 10: Ngọ, Mùi, Hợi, Sửu
 		[1, 3, 8, 9],      // Tháng 5, 11: Sửu, Mão, Thân, Dậu
 		[3, 5, 10, 11]     // Tháng 6, 12: Mão, Tị, Tuất, Hợi
 	];
