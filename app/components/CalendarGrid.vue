@@ -272,6 +272,7 @@ function isSpecialLunarDay(day) {
         <span class="w-2 h-2 rounded-full bg-slate-400"></span>
         <span>Hắc đạo</span>
       </div>
+      <div class="basis-full h-0 -my-[3px] sm:hidden" aria-hidden="true"></div>
       <div class="flex items-center gap-1">
         <span class="text-rose-600 dark:text-rose-400 font-extrabold text-[11px] leading-none">25</span>
         <span>Ngày lễ</span>

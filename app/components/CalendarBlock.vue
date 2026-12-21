@@ -99,12 +99,6 @@ function handleSaveEvent(payload) {
             <span class="text-amber-700 dark:text-amber-400 font-extrabold text-lg">
               {{ info.lunarDay }}/{{ info.lunarMonth }}{{ info.isLeap ? ' (Nhuận)' : '' }}
             </span>
-            <span
-              v-if="info.isShortLunarMonth"
-              class="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
-            >
-              29 ngày
-            </span>
           </div>
           <div class="flex items-center gap-2">
             <span class="text-slate-500 dark:text-slate-400 font-semibold text-[13px] sm:text-sm">Tiết khí:</span>

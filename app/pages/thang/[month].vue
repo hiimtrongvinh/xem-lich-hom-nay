@@ -2,12 +2,15 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getLunarDayInfo, solarHolidays, lunarHolidays } from '~/utils/lunar'
+import { usePersonalEvents } from '~/composables/usePersonalEvents'
 
 const route = useRoute()
 const router = useRouter()
+const { getEventsForDate } = usePersonalEvents()
 
 const todayState = useState('today-state', () => new Date())
 const activeTab = ref('good')
+const activeTooltip = ref(null)
 
 onMounted(() => {
   todayState.value = new Date()
@@ -58,9 +61,9 @@ const hacDaoDays = computed(() => {
   return daysInMonth.value.filter(day => day.isHacDao)
 })
 
-// Find holidays in current month
-const holidaysInMonth = computed(() => {
-  const currentMonthHolidays = []
+// Find holidays and personal events in current month
+const monthEvents = computed(() => {
+  const list = []
   const { year, month } = monthData.value
 
   solarHolidays.forEach(h => {
@@ -68,10 +71,11 @@ const holidaysInMonth = computed(() => {
       const dayInfo = daysInMonth.value.find(d => d.solarDay === h.day)
       const dd = String(h.day).padStart(2, '0')
       const mm = String(h.month).padStart(2, '0')
-      currentMonthHolidays.push({
+      list.push({
+        key: `solar-holiday-${mm}-${dd}-${h.name}`,
         day: h.day,
         name: h.name,
-        type: 'solar',
+        isPersonal: false,
         url: `/ngay/${year}-${mm}-${dd}`,
         dateStr: `${dayInfo ? dayInfo.dayOfWeek + ' ' : ''}ngày ${dd}/${mm}`
       })
@@ -79,24 +83,40 @@ const holidaysInMonth = computed(() => {
   })
 
   daysInMonth.value.forEach(day => {
+    const sDd = String(day.solarDay).padStart(2, '0')
+    const sMm = String(day.solarMonth).padStart(2, '0')
+    const lDd = String(day.lunarDay).padStart(2, '0')
+    const lMm = String(day.lunarMonth).padStart(2, '0')
+
     lunarHolidays.forEach(h => {
       if (day.lunarDay === h.day && day.lunarMonth === h.month && !day.isLeap) {
-        const sDd = String(day.solarDay).padStart(2, '0')
-        const sMm = String(day.solarMonth).padStart(2, '0')
-        const lDd = String(day.lunarDay).padStart(2, '0')
-        const lMm = String(day.lunarMonth).padStart(2, '0')
-        currentMonthHolidays.push({
+        list.push({
+          key: `lunar-holiday-${sMm}-${sDd}-${h.name}`,
           day: day.solarDay,
           name: h.name,
-          type: 'lunar',
+          isPersonal: false,
           url: `/ngay/${day.solarYear}-${sMm}-${sDd}`,
           dateStr: `${day.dayOfWeek} ngày ${sDd}/${sMm} tức ngày ${lDd}/${lMm} âm lịch`
         })
       }
     })
+
+    const personalForDay = getEventsForDate(new Date(day.solarYear, day.solarMonth - 1, day.solarDay))
+    personalForDay.forEach(evt => {
+      list.push({
+        key: `personal-${evt.id}-${day.solarDay}`,
+        day: day.solarDay,
+        name: evt.title,
+        isPersonal: true,
+        url: `/ngay/${day.solarYear}-${sMm}-${sDd}`,
+        dateStr: evt.calendarType === 'lunar'
+          ? `${day.dayOfWeek} ngày ${sDd}/${sMm} tức ngày ${lDd}/${lMm}${day.isLeap ? ' nhuận' : ''} âm lịch`
+          : `${day.dayOfWeek} ngày ${sDd}/${sMm}`
+      })
+    })
   })
 
-  return currentMonthHolidays.sort((a, b) => a.day - b.day)
+  return list.sort((a, b) => a.day - b.day || Number(a.isPersonal) - Number(b.isPersonal))
 })
 
 // Sync URL when viewed month changes in grid
@@ -136,38 +156,51 @@ useSeoMeta({
           </div>
 
           <!-- Tabs Header -->
-          <div class="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 mb-4 text-xs font-bold w-full shrink-0">
-            <button 
-              @click="activeTab = 'good'"
-              class="flex-1 py-2 rounded-lg transition-all"
-              :class="activeTab === 'good' ? 'bg-emerald-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-            >
-              Ngày Tốt
-            </button>
-            <button 
-              @click="activeTab = 'bad'"
-              class="flex-1 py-2 rounded-lg transition-all"
-              :class="activeTab === 'bad' ? 'bg-rose-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-            >
-              Ngày Xấu
-            </button>
-            <button 
-              @click="activeTab = 'holiday'"
-              class="flex-1 py-2 rounded-lg transition-all"
-              :class="activeTab === 'holiday' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-            >
-              Ngày Lễ ({{ holidaysInMonth.length }})
-            </button>
+          <div class="mb-4 shrink-0">
+            <div class="grid grid-cols-[1fr_1fr_1.35fr] sm:grid-cols-[1fr_1fr_1.3fr] bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 text-[11px] sm:text-xs font-bold w-full">
+              <button 
+                @click="activeTab = 'good'"
+                @mouseenter="activeTooltip = 'good'"
+                @mouseleave="activeTooltip = null"
+                class="px-1.5 sm:px-2 py-2 rounded-lg transition-all whitespace-nowrap"
+                :class="activeTab === 'good' ? 'bg-emerald-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+              >
+                Ngày Tốt
+              </button>
+              <button 
+                @click="activeTab = 'bad'"
+                @mouseenter="activeTooltip = 'bad'"
+                @mouseleave="activeTooltip = null"
+                class="px-1.5 sm:px-2 py-2 rounded-lg transition-all whitespace-nowrap"
+                :class="activeTab === 'bad' ? 'bg-rose-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+              >
+                Ngày Xấu
+              </button>
+              <button 
+                @click="activeTab = 'holiday'; activeTooltip = null"
+                class="px-1.5 sm:px-2 py-2 rounded-lg transition-all whitespace-nowrap"
+                :class="activeTab === 'holiday' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+              >
+                Ngày lễ &amp; sự kiện
+              </button>
+            </div>
           </div>
 
           <!-- Tabs Body (Uses flex-grow and overflow-y-auto to avoid page scroll) -->
           <div class="flex-grow lg:overflow-hidden lg:relative lg:min-h-[280px]">
             
             <!-- Ngày Hoàng Đạo Tab -->
-            <div v-show="activeTab === 'good'" class="lg:absolute lg:inset-0 lg:overflow-y-auto pr-1 space-y-3">
-              <p class="text-[11.5px] text-emerald-800 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/20 p-2.5 rounded-xl border border-emerald-500/10 leading-relaxed shrink-0">
-                <strong>Ngày Hoàng Đạo:</strong> Là ngày cát lành có sao tốt hộ trì, thích hợp tiến hành đại sự như cưới hỏi, khởi công, khai trương để thuận lợi cát tường.
-              </p>
+            <div v-show="activeTab === 'good'" class="lg:absolute lg:inset-0 lg:overflow-y-auto lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden">
+              <div
+                class="grid transition-all duration-300 ease-out"
+                :class="activeTab === 'good' && activeTooltip === 'good' ? 'grid-rows-[1fr] opacity-100 mb-3' : 'grid-rows-[1fr] opacity-100 mb-3 lg:grid-rows-[0fr] lg:opacity-0 lg:mb-0'"
+              >
+                <div class="overflow-hidden">
+                  <p class="text-[11.5px] text-emerald-800 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/20 p-2.5 rounded-xl border border-emerald-500/10 leading-relaxed">
+                    <strong>Ngày Hoàng Đạo:</strong> Là ngày cát lành có sao tốt hộ trì, thích hợp tiến hành đại sự như cưới hỏi, khởi công, khai trương để thuận lợi cát tường.
+                  </p>
+                </div>
+              </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <NuxtLink 
                   v-for="day in hoangDaoDays" 
@@ -191,10 +224,17 @@ useSeoMeta({
             </div>
 
             <!-- Ngày Hắc Đạo Tab -->
-            <div v-show="activeTab === 'bad'" class="lg:absolute lg:inset-0 lg:overflow-y-auto pr-1 space-y-3">
-              <p class="text-[11.5px] text-rose-800 dark:text-rose-300 bg-rose-50/80 dark:bg-rose-950/20 p-2.5 rounded-xl border border-rose-500/10 leading-relaxed shrink-0">
-                <strong>Ngày Hắc Đạo:</strong> Là ngày chịu sự chi phối của hung tinh. Tránh khởi sự các công việc quan trọng, chỉ nên làm việc thường nhật để tránh trắc trở.
-              </p>
+            <div v-show="activeTab === 'bad'" class="lg:absolute lg:inset-0 lg:overflow-y-auto lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden">
+              <div
+                class="grid transition-all duration-300 ease-out"
+                :class="activeTab === 'bad' && activeTooltip === 'bad' ? 'grid-rows-[1fr] opacity-100 mb-3' : 'grid-rows-[1fr] opacity-100 mb-3 lg:grid-rows-[0fr] lg:opacity-0 lg:mb-0'"
+              >
+                <div class="overflow-hidden">
+                  <p class="text-[11.5px] text-rose-800 dark:text-rose-300 bg-rose-50/80 dark:bg-rose-950/20 p-2.5 rounded-xl border border-rose-500/10 leading-relaxed">
+                    <strong>Ngày Hắc Đạo:</strong> Là ngày chịu sự chi phối của hung tinh. Tránh khởi sự các công việc quan trọng, chỉ nên làm việc thường nhật để tránh trắc trở.
+                  </p>
+                </div>
+              </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <NuxtLink 
                   v-for="day in hacDaoDays" 
@@ -217,26 +257,42 @@ useSeoMeta({
               </div>
             </div>
 
-            <!-- Ngày Lễ Tab -->
-            <div v-show="activeTab === 'holiday'" class="lg:absolute lg:inset-0 lg:overflow-y-auto pr-1 space-y-3">
-              <div v-if="holidaysInMonth.length > 0" class="space-y-2">
+            <!-- Ngày Lễ & Sự Kiện Tab -->
+            <div v-show="activeTab === 'holiday'" class="lg:absolute lg:inset-0 lg:overflow-y-auto lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden space-y-3">
+              <div v-if="monthEvents.length > 0" class="space-y-2">
                 <NuxtLink 
-                  v-for="h in holidaysInMonth" 
-                  :key="h.name" 
-                  :to="h.url"
-                  class="flex items-center gap-2.5 p-2.5 bg-amber-50/40 dark:bg-amber-950/20 hover:bg-amber-50 dark:hover:bg-amber-950/35 border border-amber-500/15 rounded-xl transition-all"
+                  v-for="item in monthEvents" 
+                  :key="item.key" 
+                  :to="item.url"
+                  class="flex items-center gap-2.5 p-2.5 border rounded-xl transition-all"
+                  :class="item.isPersonal
+                    ? 'bg-sky-50/40 dark:bg-sky-950/20 hover:bg-sky-50 dark:hover:bg-sky-950/35 border-sky-500/20'
+                    : 'bg-amber-50/40 dark:bg-amber-950/20 hover:bg-amber-50 dark:hover:bg-amber-950/35 border-amber-500/15'"
                 >
-                  <span class="w-8 h-8 rounded-lg bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 font-extrabold text-xs flex items-center justify-center tabular-nums shrink-0">
-                    {{ String(h.day).padStart(2, '0') }}
+                  <span
+                    class="w-8 h-8 rounded-lg font-extrabold text-xs flex items-center justify-center tabular-nums shrink-0"
+                    :class="item.isPersonal
+                      ? 'bg-sky-500/15 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400'
+                      : 'bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400'"
+                  >
+                    {{ String(item.day).padStart(2, '0') }}
                   </span>
-                  <div class="min-w-0">
-                    <h4 class="font-bold text-xs text-slate-800 dark:text-slate-100 leading-snug">{{ h.name }}</h4>
-                    <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 block leading-snug">{{ h.dateStr }}</span>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="font-bold text-xs text-slate-800 dark:text-slate-100 leading-snug">{{ item.name }}</h4>
+                    <div class="flex items-center flex-wrap gap-x-2 gap-y-1 mt-0.5">
+                      <span class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">{{ item.dateStr }}</span>
+                      <span
+                        v-if="item.isPersonal"
+                        class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 shrink-0"
+                      >
+                        Cá nhân
+                      </span>
+                    </div>
                   </div>
                 </NuxtLink>
               </div>
               <div v-else class="text-slate-400 dark:text-slate-500 text-xs text-center py-10 border border-dashed border-slate-200 dark:border-slate-700 rounded-xl">
-                Không có sự kiện lớn nào được liệt kê trong tháng này.
+                Không có ngày lễ hay sự kiện cá nhân nào trong tháng này.
               </div>
             </div>
 

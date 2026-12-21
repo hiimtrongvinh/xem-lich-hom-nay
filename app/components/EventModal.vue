@@ -75,6 +75,10 @@ function switchCalendarType(type) {
   }
 }
 
+const canSelectLeap = computed(() => {
+  return calendarType.value === 'lunar' && !repeatYearly.value && getLunarMonthDays(month.value, year.value, 1) > 0
+})
+
 const lunarMonthDays = computed(() => {
   if (calendarType.value !== 'lunar' || repeatYearly.value) return 30
   return getLunarMonthDays(month.value, year.value, isLeap.value ? 1 : 0)
@@ -106,6 +110,9 @@ const monthOptions = Array.from({ length: 12 }, (_, i) => ({
 const yearOptions = Array.from({ length: 101 }, (_, i) => 1970 + i)
 
 watch([month, year, calendarType, repeatYearly, isLeap], () => {
+  if (!canSelectLeap.value && isLeap.value) {
+    isLeap.value = false
+  }
   const maxDays =
     calendarType.value === 'solar'
       ? repeatYearly.value
@@ -281,14 +288,19 @@ onUnmounted(() => {
               <label
                 v-if="calendarType === 'lunar'"
                 for="modal-leap-chk"
-                class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 select-none cursor-pointer font-medium whitespace-nowrap"
+                class="inline-flex items-center gap-2 text-xs select-none font-medium whitespace-nowrap transition-colors"
+                :class="canSelectLeap ? 'text-slate-600 dark:text-slate-300 cursor-pointer' : 'text-slate-400 dark:text-slate-600 cursor-not-allowed'"
               >
-                <input id="modal-leap-chk" v-model="isLeap" type="checkbox" class="sr-only" />
+                <input id="modal-leap-chk" v-model="isLeap" :disabled="!canSelectLeap" type="checkbox" class="sr-only" />
                 <span
                   class="w-4 h-4 rounded border flex items-center justify-center transition-all shrink-0"
-                  :class="isLeap ? 'bg-amber-500 border-amber-500 text-white' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'"
+                  :class="!canSelectLeap
+                    ? 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                    : isLeap
+                      ? 'bg-amber-500 border-amber-500 text-white'
+                      : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'"
                 >
-                  <svg v-if="isLeap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3 h-3">
+                  <svg v-if="isLeap && canSelectLeap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3 h-3">
                     <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
                   </svg>
                 </span>

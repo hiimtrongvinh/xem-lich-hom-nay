@@ -60,6 +60,9 @@ const solarDayOptions = computed(() => {
     value: i + 1
   }))
 })
+const hasLeapMonth = computed(() => {
+  return getLunarMonthDays(lunarMonth.value, lunarYear.value, 1) > 0
+})
 const lunarMonthDays = computed(() => {
   return getLunarMonthDays(lunarMonth.value, lunarYear.value, lunarLeap.value ? 1 : 0)
 })
@@ -85,6 +88,9 @@ watch([solarMonth, solarYear], ([newM, newY]) => {
 })
 
 watch([lunarMonth, lunarYear, lunarLeap], () => {
+  if (!hasLeapMonth.value && lunarLeap.value) {
+    lunarLeap.value = false
+  }
   if (lunarMonthDays.value === 29 && lunarDay.value > 29) {
     lunarDay.value = 29
   }
@@ -93,62 +99,36 @@ watch([lunarMonth, lunarYear, lunarLeap], () => {
 // Get resulting Solar Date from inputs
 const targetSolarDate = computed(() => {
   if (isSolarToLunar.value) {
-    const d = parseInt(solarDay.value, 10)
-    const m = parseInt(solarMonth.value, 10)
-    const y = parseInt(solarYear.value, 10)
-    if (isNaN(d) || isNaN(m) || isNaN(y) || m < 1 || m > 12 || d < 1 || d > 31 || y < 1900 || y > 2100) {
-      return null
-    }
-    const date = new Date(y, m - 1, d)
-    if (isNaN(date.getTime()) || date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) {
-      return null
-    }
-    return date
-  } else {
-    // Convert Lunar to Solar
-    const d = parseInt(lunarDay.value, 10)
-    const m = parseInt(lunarMonth.value, 10)
-    const y = parseInt(lunarYear.value, 10)
-    if (isNaN(d) || isNaN(m) || isNaN(y) || m < 1 || m > 12 || d < 1 || d > 30 || y < 1900 || y > 2100) {
-      return null
-    }
-    const leapVal = lunarLeap.value ? 1 : 0
-    const res = convertLunar2Solar(d, m, y, leapVal)
-    if (res[0] === 0) return null
-    return new Date(res[2], res[1] - 1, res[0])
+    return new Date(solarYear.value, solarMonth.value - 1, solarDay.value)
   }
+  const leapVal = lunarLeap.value && hasLeapMonth.value ? 1 : 0
+  const res = convertLunar2Solar(lunarDay.value, lunarMonth.value, lunarYear.value, leapVal)
+  if (res[0] === 0) return todayState.value
+  return new Date(res[2], res[1] - 1, res[0])
 })
 
 // Lunar Info for target date
 const targetLunarInfo = computed(() => {
-  if (!targetSolarDate.value) return null
   return getLunarDayInfo(targetSolarDate.value)
 })
 
 // Result computed
 const conversionResult = computed(() => {
-  if (!targetSolarDate.value || !targetLunarInfo.value) {
-    return { success: false, msg: 'Ngày đã chọn không hợp lệ.' }
-  }
-
   const info = targetLunarInfo.value
-  
+
   if (isSolarToLunar.value) {
     return {
-      success: true,
       outDay: info.lunarDay,
       outMonth: info.lunarMonth,
       outYear: info.lunarYear,
       isLeap: info.isLeap
     }
-  } else {
-    return {
-      success: true,
-      isLeap: lunarLeap.value,
-      outDay: info.solarDay,
-      outMonth: info.solarMonth,
-      outYear: info.solarYear
-    }
+  }
+  return {
+    isLeap: lunarLeap.value && hasLeapMonth.value,
+    outDay: info.solarDay,
+    outMonth: info.solarMonth,
+    outYear: info.solarYear
   }
 })
 
@@ -166,17 +146,8 @@ useSeoMeta({
       <!-- Calendar Day Block (Left 5 columns) - Shifted to bottom on mobile -->
       <div class="lg:col-span-5 flex flex-col order-2 lg:order-1">
         <div class="flex-grow">
-          <div v-if="targetLunarInfo" class="h-full">
+          <div class="h-full">
             <CalendarBlock :info="targetLunarInfo" @go-today="router.push('/')" />
-          </div>
-          <div v-else class="glass-panel rounded-3xl p-5 border border-slate-200 dark:border-slate-800 border-dashed text-slate-500 dark:text-slate-400 text-center flex flex-col items-center justify-center h-full min-h-[320px]">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10 mx-auto opacity-40 mb-1 text-slate-400">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-            </svg>
-            <h3 class="font-bold text-slate-700 dark:text-slate-300 text-sm mb-1">Chưa có thông tin ngày</h3>
-            <p class="text-xs max-w-[220px] leading-relaxed">
-              Vui lòng nhập ngày tháng năm ở bảng bên cạnh để xem luận giải chi tiết.
-            </p>
           </div>
         </div>
       </div>
@@ -225,18 +196,28 @@ useSeoMeta({
                     Tháng thiếu (29 ngày)
                   </span>
                 </div>
-                <label v-if="!isSolarToLunar" for="lunar-leap-chk" class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 select-none cursor-pointer font-medium">
+                <label
+                  v-if="!isSolarToLunar"
+                  for="lunar-leap-chk"
+                  class="inline-flex items-center gap-2 text-sm select-none font-medium transition-colors"
+                  :class="hasLeapMonth ? 'text-slate-700 dark:text-slate-300 cursor-pointer' : 'text-slate-400 dark:text-slate-600 cursor-not-allowed'"
+                >
                   <input 
                     type="checkbox" 
                     id="lunar-leap-chk" 
                     v-model="lunarLeap" 
+                    :disabled="!hasLeapMonth"
                     class="sr-only"
                   />
                   <span
                     class="w-5 h-5 rounded-md border flex items-center justify-center transition-all"
-                    :class="lunarLeap ? 'bg-amber-500 border-amber-500 text-white shadow-sm' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'"
+                    :class="!hasLeapMonth
+                      ? 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+                      : lunarLeap
+                        ? 'bg-amber-500 border-amber-500 text-white shadow-sm'
+                        : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600'"
                   >
-                    <svg v-if="lunarLeap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5">
+                    <svg v-if="lunarLeap && hasLeapMonth" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5">
                       <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
                     </svg>
                   </span>
@@ -310,12 +291,12 @@ useSeoMeta({
                 <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
                   Kết quả {{ isSolarToLunar ? 'âm lịch' : 'dương lịch' }}
                 </h2>
-                <span v-if="conversionResult.success && conversionResult.isLeap" class="bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold px-2.5 py-1 rounded-lg">
+                <span v-if="conversionResult.isLeap" class="bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold px-2.5 py-1 rounded-lg">
                   Tháng nhuận
                 </span>
               </div>
               
-              <div v-if="conversionResult.success" class="grid grid-cols-3 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-3 sm:gap-y-3">
+              <div class="grid grid-cols-3 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-3 sm:gap-y-3">
                 <!-- Ngày đầu ra -->
                 <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
                   <span class="text-xs sm:text-base text-slate-600 dark:text-slate-300 font-medium shrink-0">Ngày</span>
@@ -340,9 +321,6 @@ useSeoMeta({
                   </div>
                 </div>
               </div>
-              <div v-else class="text-rose-600 dark:text-rose-400 text-sm font-semibold py-1">
-                {{ conversionResult.msg }}
-              </div>
             </div>
             </div>
           </div>
@@ -351,7 +329,7 @@ useSeoMeta({
     </div>
 
     <!-- Detailed Interpretation Section -->
-    <div v-if="targetLunarInfo && conversionResult.success" class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-5">
+    <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-5">
       <div>
         <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Luận giải ngày đã chuyển đổi ({{ targetLunarInfo.solarDay }}/{{ targetLunarInfo.solarMonth }}/{{ targetLunarInfo.solarYear }})
