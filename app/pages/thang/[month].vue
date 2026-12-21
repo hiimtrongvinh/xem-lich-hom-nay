@@ -10,7 +10,6 @@ const { getEventsForDate } = usePersonalEvents()
 
 const todayState = useState('today-state', () => new Date())
 const activeTab = ref('good')
-const activeTooltip = ref(null)
 
 onMounted(() => {
   todayState.value = new Date()
@@ -59,6 +58,42 @@ const hoangDaoDays = computed(() => {
 
 const hacDaoDays = computed(() => {
   return daysInMonth.value.filter(day => day.isHacDao)
+})
+
+function formatVietnameseList(items) {
+  if (items.length === 0) return ''
+  if (items.length === 1) return items[0]
+  if (items.length === 2) return `${items[0]} và ${items[1]}`
+  return `${items.slice(0, -1).join(', ')} và ${items[items.length - 1]}`
+}
+
+const monthHolidays = computed(() => {
+  return monthEvents.value.filter(item => !item.isPersonal)
+})
+
+const monthHolidayList = computed(() => {
+  return formatVietnameseList(
+    monthHolidays.value.map(h => `${h.name} ${h.day}/${monthData.value.month}`)
+  )
+})
+
+const hoangDaoDateList = computed(() => {
+  return formatVietnameseList(hoangDaoDays.value.map(d => `${d.solarDay}/${d.solarMonth}`))
+})
+
+const hacDaoDateList = computed(() => {
+  return formatVietnameseList(hacDaoDays.value.map(d => `${d.solarDay}/${d.solarMonth}`))
+})
+
+const monthSummaryRange = computed(() => {
+  const first = daysInMonth.value[0]
+  const last = daysInMonth.value[daysInMonth.value.length - 1]
+  if (!first || !last) return null
+  const fmt = (d) => `${d.lunarDay}/${d.lunarMonth}${d.isLeap ? ' nhuận' : ''}`
+  return {
+    firstLunar: fmt(first),
+    lastLunar: fmt(last)
+  }
 })
 
 // Find holidays and personal events in current month
@@ -150,8 +185,8 @@ useSeoMeta({
         <div class="glass-panel rounded-2xl p-5 border border-slate-200 dark:border-slate-800 h-full flex flex-col lg:min-h-[440px]">
           <!-- Title -->
           <div class="mb-4">
-            <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-              Tổng quan tháng {{ monthData.month }}/{{ monthData.year }}
+            <h3 class="text-base sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+              Các ngày nổi bật tháng {{ monthData.month }}/{{ monthData.year }}
             </h3>
           </div>
 
@@ -160,8 +195,6 @@ useSeoMeta({
             <div class="grid grid-cols-[1fr_1fr_1.35fr] sm:grid-cols-[1fr_1fr_1.3fr] bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700 text-[11px] sm:text-xs font-bold w-full">
               <button 
                 @click="activeTab = 'good'"
-                @mouseenter="activeTooltip = 'good'"
-                @mouseleave="activeTooltip = null"
                 class="px-1.5 sm:px-2 py-2 rounded-lg transition-all whitespace-nowrap"
                 :class="activeTab === 'good' ? 'bg-emerald-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
               >
@@ -169,15 +202,13 @@ useSeoMeta({
               </button>
               <button 
                 @click="activeTab = 'bad'"
-                @mouseenter="activeTooltip = 'bad'"
-                @mouseleave="activeTooltip = null"
                 class="px-1.5 sm:px-2 py-2 rounded-lg transition-all whitespace-nowrap"
                 :class="activeTab === 'bad' ? 'bg-rose-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
               >
                 Ngày Xấu
               </button>
               <button 
-                @click="activeTab = 'holiday'; activeTooltip = null"
+                @click="activeTab = 'holiday'"
                 class="px-1.5 sm:px-2 py-2 rounded-lg transition-all whitespace-nowrap"
                 :class="activeTab === 'holiday' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
               >
@@ -191,16 +222,6 @@ useSeoMeta({
             
             <!-- Ngày Hoàng Đạo Tab -->
             <div v-show="activeTab === 'good'" class="lg:absolute lg:inset-0 lg:overflow-y-auto lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden">
-              <div
-                class="grid transition-all duration-300 ease-out"
-                :class="activeTab === 'good' && activeTooltip === 'good' ? 'grid-rows-[1fr] opacity-100 mb-3' : 'grid-rows-[1fr] opacity-100 mb-3 lg:grid-rows-[0fr] lg:opacity-0 lg:mb-0'"
-              >
-                <div class="overflow-hidden">
-                  <p class="text-[11.5px] text-emerald-800 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-950/20 p-2.5 rounded-xl border border-emerald-500/10 leading-relaxed">
-                    <strong>Ngày Hoàng Đạo:</strong> Là ngày cát lành có sao tốt hộ trì, thích hợp tiến hành đại sự như cưới hỏi, khởi công, khai trương để thuận lợi cát tường.
-                  </p>
-                </div>
-              </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <NuxtLink 
                   v-for="day in hoangDaoDays" 
@@ -225,16 +246,6 @@ useSeoMeta({
 
             <!-- Ngày Hắc Đạo Tab -->
             <div v-show="activeTab === 'bad'" class="lg:absolute lg:inset-0 lg:overflow-y-auto lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden">
-              <div
-                class="grid transition-all duration-300 ease-out"
-                :class="activeTab === 'bad' && activeTooltip === 'bad' ? 'grid-rows-[1fr] opacity-100 mb-3' : 'grid-rows-[1fr] opacity-100 mb-3 lg:grid-rows-[0fr] lg:opacity-0 lg:mb-0'"
-              >
-                <div class="overflow-hidden">
-                  <p class="text-[11.5px] text-rose-800 dark:text-rose-300 bg-rose-50/80 dark:bg-rose-950/20 p-2.5 rounded-xl border border-rose-500/10 leading-relaxed">
-                    <strong>Ngày Hắc Đạo:</strong> Là ngày chịu sự chi phối của hung tinh. Tránh khởi sự các công việc quan trọng, chỉ nên làm việc thường nhật để tránh trắc trở.
-                  </p>
-                </div>
-              </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <NuxtLink 
                   v-for="day in hacDaoDays" 
@@ -264,7 +275,7 @@ useSeoMeta({
                   v-for="item in monthEvents" 
                   :key="item.key" 
                   :to="item.url"
-                  class="flex items-center gap-2.5 p-2.5 border rounded-xl transition-all"
+                  class="flex items-center gap-2.5 p-2 border rounded-xl transition-all"
                   :class="item.isPersonal
                     ? 'bg-sky-50/40 dark:bg-sky-950/20 hover:bg-sky-50 dark:hover:bg-sky-950/35 border-sky-500/20'
                     : 'bg-amber-50/40 dark:bg-amber-950/20 hover:bg-amber-50 dark:hover:bg-amber-950/35 border-amber-500/15'"
@@ -278,12 +289,12 @@ useSeoMeta({
                     {{ String(item.day).padStart(2, '0') }}
                   </span>
                   <div class="min-w-0 flex-1">
-                    <h4 class="font-bold text-xs text-slate-800 dark:text-slate-100 leading-snug">{{ item.name }}</h4>
-                    <div class="flex items-center flex-wrap gap-x-2 gap-y-1 mt-0.5">
-                      <span class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">{{ item.dateStr }}</span>
+                    <h4 class="font-bold text-[11.5px] text-slate-800 dark:text-slate-100 leading-snug">{{ item.name }}</h4>
+                    <div class="flex items-center flex-wrap gap-x-2 gap-y-0.5 mt-0.5">
+                      <span class="text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug">{{ item.dateStr }}</span>
                       <span
                         v-if="item.isPersonal"
-                        class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 shrink-0"
+                        class="text-[10px] font-bold px-1.5 leading-tight py-px rounded bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 shrink-0"
                       >
                         Cá nhân
                       </span>
@@ -310,6 +321,34 @@ useSeoMeta({
             @select-date="handleSelectDate"
           />
         </div>
+      </div>
+    </div>
+
+    <!-- Monthly Information Section -->
+    <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-5">
+      <div>
+        <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          Thông tin chi tiết tháng {{ monthData.month }}/{{ monthData.year }}
+        </h3>
+      </div>
+
+      <div class="space-y-4 text-[13.5px] sm:text-[14.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+        <p v-if="monthSummaryRange">
+          Tháng <strong>{{ monthData.month }} năm {{ monthData.year }}</strong> dương lịch có <strong>{{ daysInMonth.length }} ngày</strong>, tương ứng từ ngày <strong>{{ monthSummaryRange.firstLunar }}</strong> đến hết ngày <strong>{{ monthSummaryRange.lastLunar }}</strong> âm lịch.
+          <template v-if="monthHolidays.length > 0">
+            Trong tháng có <strong>{{ monthHolidays.length }} ngày lễ lớn</strong> gồm:
+            <strong>{{ monthHolidayList }}</strong>.
+          </template>
+          <template v-else>
+            Trong tháng này không có ngày lễ lớn nào.
+          </template>
+        </p>
+        <p>
+          <strong class="text-emerald-700 dark:text-emerald-400">Ngày Hoàng Đạo</strong> là những ngày cát lành có sao tốt hộ trì, thích hợp để tiến hành các việc đại sự như cưới hỏi, khởi công, động thổ, ký kết hay khai trương nhằm thu hút vận khí thuận lợi và cát tường. Tháng {{ monthData.month }} năm {{ monthData.year }} có <strong>{{ hoangDaoDays.length }} ngày Hoàng Đạo</strong> là các ngày: <strong>{{ hoangDaoDateList }}</strong>.
+        </p>
+        <p>
+          <strong class="text-rose-700 dark:text-rose-400">Ngày Hắc Đạo</strong> là những ngày chịu sự chi phối của hung tinh, nên hạn chế khởi sự những công việc quan trọng hay giao dịch lớn để tránh trắc trở phát sinh. Tháng {{ monthData.month }} năm {{ monthData.year }} có <strong>{{ hacDaoDays.length }} ngày Hắc Đạo</strong> là các ngày: <strong>{{ hacDaoDateList }}</strong>.
+        </p>
       </div>
     </div>
   </div>
