@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getLunarDayInfo, convertLunar2Solar, convertSolar2Lunar, getLunarMonthDays, solarHolidays, lunarHolidays } from '~/utils/lunar'
+import { getLunarDayInfo, convertLunar2Solar, convertSolar2Lunar, getLunarMonthDays, getDaysInLunarMonth12, solarHolidays, lunarHolidays } from '~/utils/lunar'
 
 const router = useRouter()
 
@@ -203,6 +203,29 @@ const countdowns = computed(() => {
       url: `/ngay/${y}-${m}-${d}`
     })
   })
+
+  // Add Giao thừa countdown (last day of lunar month 12: 29th or 30th depending on year)
+  let giaoThuaYear = currentYear - 1
+  let giaoThuaDate = getSolarDateForLunar(getDaysInLunarMonth12(giaoThuaYear), 12, giaoThuaYear)
+  if (giaoThuaDate < today) {
+    giaoThuaYear = currentYear
+    giaoThuaDate = getSolarDateForLunar(getDaysInLunarMonth12(giaoThuaYear), 12, giaoThuaYear)
+  }
+  {
+    const timeDiff = giaoThuaDate.getTime() - today.getTime()
+    const daysLeft = Math.ceil(timeDiff / (1000 * 3600 * 24))
+    const y = giaoThuaDate.getFullYear()
+    const m = String(giaoThuaDate.getMonth() + 1).padStart(2, '0')
+    const d = String(giaoThuaDate.getDate()).padStart(2, '0')
+    results.push({
+      id: 'lunar-Giao thừa',
+      name: 'Giao thừa',
+      isPersonal: false,
+      daysLeft,
+      solarStr: `${giaoThuaDate.getDate()}/${giaoThuaDate.getMonth() + 1}/${y}`,
+      url: `/ngay/${y}-${m}-${d}`
+    })
+  }
 
   // Add Solar countdowns
   solarHolidays.forEach(evt => {

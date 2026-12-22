@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getLunarDayInfo, solarHolidays, lunarHolidays } from '~/utils/lunar'
+import { getLunarDayInfo, getDaysInLunarMonth12, solarHolidays, lunarHolidays } from '~/utils/lunar'
 import { usePersonalEvents } from '~/composables/usePersonalEvents'
 
 const route = useRoute()
@@ -122,6 +122,20 @@ const monthEvents = computed(() => {
     const sMm = String(day.solarMonth).padStart(2, '0')
     const lDd = String(day.lunarDay).padStart(2, '0')
     const lMm = String(day.lunarMonth).padStart(2, '0')
+
+    if (!day.isLeap && day.lunarMonth === 12) {
+      const daysInDec = getDaysInLunarMonth12(day.lunarYear)
+      if ((daysInDec === 29 && day.lunarDay === 29) || (daysInDec === 30 && day.lunarDay === 30)) {
+        list.push({
+          key: `lunar-holiday-${sMm}-${sDd}-Giao thừa`,
+          day: day.solarDay,
+          name: 'Giao thừa',
+          isPersonal: false,
+          url: `/ngay/${day.solarYear}-${sMm}-${sDd}`,
+          dateStr: `${day.dayOfWeek} ngày ${sDd}/${sMm} tức ngày ${lDd}/${lMm} âm lịch`
+        })
+      }
+    }
 
     lunarHolidays.forEach(h => {
       if (day.lunarDay === h.day && day.lunarMonth === h.month && !day.isLeap) {
@@ -336,7 +350,7 @@ useSeoMeta({
         <p v-if="monthSummaryRange">
           Tháng <strong>{{ monthData.month }} năm {{ monthData.year }}</strong> dương lịch có <strong>{{ daysInMonth.length }} ngày</strong>, tương ứng từ ngày <strong>{{ monthSummaryRange.firstLunar }}</strong> đến hết ngày <strong>{{ monthSummaryRange.lastLunar }}</strong> âm lịch.
           <template v-if="monthHolidays.length > 0">
-            Trong tháng có <strong>{{ monthHolidays.length }} ngày lễ lớn</strong> gồm:
+            Trong tháng có <strong>{{ monthHolidays.length }} ngày lễ lớn</strong> {{ monthHolidays.length === 1 ? 'là' : 'gồm:' }}
             <strong>{{ monthHolidayList }}</strong>.
           </template>
           <template v-else>

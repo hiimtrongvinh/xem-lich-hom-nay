@@ -76,10 +76,16 @@ function getLunarDayInfo(date) {
   const sy = date.getFullYear()
   const lunar = convertSolar2Lunar(sd, sm, sy)
   const lMonth = lunar[1]
+  const lYear = lunar[2]
   const jd = lunar[4]
   const dayChiIndex = (jd + 1) % 12
   const lDay = lunar[0]
   const isLeap = lunar[3] === 1
+  const holiday = getHoliday(sd, sm, lDay, lMonth, isLeap, lYear)
+  const isTet = !isLeap && (
+    (lMonth === 1 && lDay >= 1 && lDay <= 3) ||
+    (lMonth === 12 && !!holiday?.includes('Giao thừa'))
+  )
   return {
     day: lDay,
     month: lMonth,
@@ -87,7 +93,8 @@ function getLunarDayInfo(date) {
     jd: jd,
     isHoangDao: isHoangDaoDay(lMonth, dayChiIndex),
     isHacDao: isHacDaoDay(lMonth, dayChiIndex),
-    isHoliday: !!getHoliday(sd, sm, lDay, lMonth, isLeap)
+    isHoliday: !!holiday,
+    isTet
   }
 }
 
@@ -244,7 +251,9 @@ function isSpecialLunarDay(day) {
             <div 
               class="text-[9px] sm:text-xs text-right font-bold tabular-nums leading-tight"
               :class="[
-                isSpecialLunarDay(day) ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500'
+                day.lunar.isTet
+                  ? 'text-rose-600 dark:text-rose-400'
+                  : (isSpecialLunarDay(day) ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500')
               ]"
             >
               {{ day.lunar.day === 1 ? `${day.lunar.day}/${day.lunar.month}` : day.lunar.day }}
