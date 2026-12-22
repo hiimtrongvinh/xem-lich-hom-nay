@@ -217,14 +217,14 @@ useSeoMeta({
               <button 
                 @click="activeTab = 'bad'"
                 class="px-1.5 sm:px-2 py-2 rounded-lg transition-all whitespace-nowrap"
-                :class="activeTab === 'bad' ? 'bg-rose-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+                :class="activeTab === 'bad' ? 'bg-slate-600 dark:bg-slate-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
               >
                 Ngày Xấu
               </button>
               <button 
                 @click="activeTab = 'holiday'"
                 class="px-1.5 sm:px-2 py-2 rounded-lg transition-all whitespace-nowrap"
-                :class="activeTab === 'holiday' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
+                :class="activeTab === 'holiday' ? 'bg-rose-500 text-white shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
               >
                 Ngày lễ &amp; sự kiện
               </button>
@@ -265,9 +265,9 @@ useSeoMeta({
                   v-for="day in hacDaoDays" 
                   :key="day.solarDay"
                   :to="`/ngay/${day.solarYear}-${String(day.solarMonth).padStart(2, '0')}-${String(day.solarDay).padStart(2, '0')}`"
-                  class="flex items-center gap-2.5 p-2 bg-rose-50/30 dark:bg-rose-950/15 hover:bg-rose-50/70 dark:hover:bg-rose-950/30 border border-rose-500/15 rounded-xl transition-all"
+                  class="flex items-center gap-2.5 p-2 bg-slate-100/60 dark:bg-slate-800/40 hover:bg-slate-100 dark:hover:bg-slate-800/70 border border-slate-300/60 dark:border-slate-700 rounded-xl transition-all"
                 >
-                  <span class="w-8 h-8 rounded-lg bg-rose-500/15 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400 font-extrabold text-xs flex items-center justify-center tabular-nums shrink-0">
+                  <span class="w-8 h-8 rounded-lg bg-slate-200/80 dark:bg-slate-700/70 text-slate-700 dark:text-slate-300 font-extrabold text-xs flex items-center justify-center tabular-nums shrink-0">
                     {{ String(day.solarDay).padStart(2, '0') }}
                   </span>
                   <div class="min-w-0">
@@ -292,13 +292,13 @@ useSeoMeta({
                   class="flex items-center gap-2.5 p-2 border rounded-xl transition-all"
                   :class="item.isPersonal
                     ? 'bg-sky-50/40 dark:bg-sky-950/20 hover:bg-sky-50 dark:hover:bg-sky-950/35 border-sky-500/20'
-                    : 'bg-amber-50/40 dark:bg-amber-950/20 hover:bg-amber-50 dark:hover:bg-amber-950/35 border-amber-500/15'"
+                    : 'bg-rose-50/40 dark:bg-rose-950/20 hover:bg-rose-50 dark:hover:bg-rose-950/35 border-rose-500/15'"
                 >
                   <span
                     class="w-8 h-8 rounded-lg font-extrabold text-xs flex items-center justify-center tabular-nums shrink-0"
                     :class="item.isPersonal
                       ? 'bg-sky-500/15 dark:bg-sky-500/20 text-sky-700 dark:text-sky-400'
-                      : 'bg-amber-500/15 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400'"
+                      : 'bg-rose-500/15 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400'"
                   >
                     {{ String(item.day).padStart(2, '0') }}
                   </span>
@@ -361,7 +361,7 @@ useSeoMeta({
           <strong class="text-emerald-700 dark:text-emerald-400">Ngày Hoàng Đạo</strong> là những ngày cát lành có sao tốt hộ trì, thích hợp để tiến hành các việc đại sự như cưới hỏi, khởi công, động thổ, ký kết hay khai trương nhằm thu hút vận khí thuận lợi và cát tường. Tháng {{ monthData.month }} năm {{ monthData.year }} có <strong>{{ hoangDaoDays.length }} ngày Hoàng Đạo</strong> là các ngày: <strong>{{ hoangDaoDateList }}</strong>.
         </p>
         <p>
-          <strong class="text-rose-700 dark:text-rose-400">Ngày Hắc Đạo</strong> là những ngày chịu sự chi phối của hung tinh, nên hạn chế khởi sự những công việc quan trọng hay giao dịch lớn để tránh trắc trở phát sinh. Tháng {{ monthData.month }} năm {{ monthData.year }} có <strong>{{ hacDaoDays.length }} ngày Hắc Đạo</strong> là các ngày: <strong>{{ hacDaoDateList }}</strong>.
+          <strong class="text-slate-700 dark:text-slate-300">Ngày Hắc Đạo</strong> là những ngày chịu sự chi phối của hung tinh, nên hạn chế khởi sự những công việc quan trọng hay giao dịch lớn để tránh trắc trở phát sinh. Tháng {{ monthData.month }} năm {{ monthData.year }} có <strong>{{ hacDaoDays.length }} ngày Hắc Đạo</strong> là các ngày: <strong>{{ hacDaoDateList }}</strong>.
         </p>
       </div>
     </div>

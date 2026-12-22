@@ -385,9 +385,17 @@ useSeoMeta({
 
         <!-- Phải: Loại lịch 2 (thẳng mép trái với Kết quả:) + Nút Chi tiết (chỉ hiện trên desktop) -->
         <div class="hidden lg:flex items-center justify-between gap-4">
-          <span class="text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">
-            {{ isSolarToLunar ? 'Âm lịch' : 'Dương lịch' }}
-          </span>
+          <div class="flex items-center gap-2.5">
+            <span class="text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">
+              {{ isSolarToLunar ? 'Âm lịch' : 'Dương lịch' }}
+            </span>
+            <span
+              v-if="convResult.success && convResult.isLeap"
+              class="text-xs bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold px-2.5 py-0.5 rounded-lg whitespace-nowrap"
+            >
+              Tháng nhuận
+            </span>
+          </div>
           <NuxtLink 
             v-if="convResult.success"
             :to="convResult.url" 
@@ -461,7 +469,7 @@ useSeoMeta({
             <span class="text-sm sm:text-base font-semibold text-amber-600 dark:text-amber-400 whitespace-nowrap">
               Kết quả:
             </span>
-            <span v-if="convResult.isLeap" class="sm:hidden text-xs bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold px-2.5 py-0.5 rounded-lg">
+            <span v-if="convResult.isLeap" class="lg:hidden text-xs bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold px-2.5 py-0.5 rounded-lg whitespace-nowrap">
               Tháng nhuận
             </span>
           </div>
@@ -487,9 +495,6 @@ useSeoMeta({
                 {{ convResult.outYear }}
               </div>
             </div>
-            <span v-if="convResult.isLeap" class="hidden sm:inline text-xs bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold px-2.5 py-1 rounded-lg">
-              Nhuận
-            </span>
           </div>
         </div>
         <div v-else class="text-sm font-bold text-rose-500 text-center lg:text-right py-2">

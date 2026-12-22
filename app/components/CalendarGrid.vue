@@ -82,10 +82,6 @@ function getLunarDayInfo(date) {
   const lDay = lunar[0]
   const isLeap = lunar[3] === 1
   const holiday = getHoliday(sd, sm, lDay, lMonth, isLeap, lYear)
-  const isTet = !isLeap && (
-    (lMonth === 1 && lDay >= 1 && lDay <= 3) ||
-    (lMonth === 12 && !!holiday?.includes('Giao thừa'))
-  )
   return {
     day: lDay,
     month: lMonth,
@@ -93,8 +89,7 @@ function getLunarDayInfo(date) {
     jd: jd,
     isHoangDao: isHoangDaoDay(lMonth, dayChiIndex),
     isHacDao: isHacDaoDay(lMonth, dayChiIndex),
-    isHoliday: !!holiday,
-    isTet
+    isHoliday: !!holiday
   }
 }
 
@@ -135,7 +130,7 @@ function isSpecialLunarDay(day) {
 <template>
   <div class="glass-panel rounded-3xl p-4 sm:p-6 shadow-xl border border-slate-200 dark:border-slate-800 h-full flex flex-col justify-between">
     <!-- Header Navigation -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 sm:px-2.5">
       
       <!-- Mobile Helper: Prev + Next buttons -->
       <div class="flex items-center justify-between gap-2 w-full sm:w-auto order-2 sm:order-none">
@@ -195,25 +190,25 @@ function isSpecialLunarDay(day) {
     </div>
 
     <!-- Calendar Body -->
-    <div class="flex-grow flex flex-col justify-center py-2">
+    <div class="flex-grow flex flex-col justify-center py-2 sm:px-2.5">
       <!-- Weekday Headers -->
-      <div class="grid grid-cols-7 gap-1.5 text-center mb-2 justify-items-center">
+      <div class="grid grid-cols-7 gap-1.5 sm:grid-cols-[repeat(7,3.5rem)] sm:gap-0 sm:justify-between text-center mb-2">
         <div 
           v-for="header in weekHeaders" 
           :key="header" 
-          class="w-10 xs:w-12 sm:w-14 text-center text-xs font-bold text-slate-500 dark:text-slate-400 py-2 tracking-wider"
+          class="w-full sm:w-14 text-center text-xs font-bold text-slate-500 dark:text-slate-400 py-2 tracking-wider"
         >
           {{ header }}
         </div>
       </div>
 
       <!-- Calendar Grid Cells -->
-      <div class="grid grid-cols-7 gap-1.5 justify-items-center">
+      <div class="grid grid-cols-7 gap-1.5 sm:grid-cols-[repeat(7,3.5rem)] sm:gap-0 sm:gap-y-1.5 sm:justify-between">
         <button 
           v-for="(day, index) in gridDays" 
           :key="index"
           @click="selectDay(day)"
-          class="w-10 h-10 xs:w-12 xs:h-12 sm:w-14 sm:h-14 rounded-xl p-1 flex flex-col justify-between transition-all border relative"
+          class="w-full aspect-square sm:aspect-auto sm:w-14 sm:h-14 rounded-xl p-1 flex flex-col justify-between transition-all border relative"
           :class="[
             day.isCurrentMonth 
               ? (day.lunar.isHoliday ? 'text-rose-600 dark:text-rose-400 font-extrabold' : 'text-slate-800 dark:text-slate-200') 
@@ -221,14 +216,14 @@ function isSpecialLunarDay(day) {
             isActive(day.date)
               ? 'glass-card-active border-amber-500/40 text-amber-600 dark:text-amber-400 font-semibold' 
               : 'border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-700/60 hover:border-slate-300 dark:hover:border-slate-600',
-            isToday(day.date) && !isActive(day.date) ? 'border-red-500/45 bg-red-50/50 dark:bg-red-900/10' : ''
+            isToday(day.date) && !isActive(day.date) ? 'border-amber-500/45 bg-amber-50/35 dark:bg-amber-900/10' : ''
           ]"
         >
           <!-- Today & Personal Event Indicator dots -->
           <div class="absolute top-2 right-1.5 sm:top-1.5 sm:right-1.5 flex flex-col items-center gap-0.5 sm:gap-1 pointer-events-none">
             <span 
               v-if="isToday(day.date)" 
-              class="w-1 h-1 sm:w-2 sm:h-2 rounded-full bg-red-500"
+              class="w-1 h-1 sm:w-2 sm:h-2 rounded-full bg-amber-500"
             ></span>
             <span 
               v-if="getEventsForDate(day.date).length > 0" 
@@ -251,8 +246,8 @@ function isSpecialLunarDay(day) {
             <div 
               class="text-[9px] sm:text-xs text-right font-bold tabular-nums leading-tight"
               :class="[
-                day.lunar.isTet
-                  ? 'text-rose-600 dark:text-rose-400'
+                day.lunar.isLeap && isSpecialLunarDay(day)
+                  ? 'text-violet-600 dark:text-violet-400'
                   : (isSpecialLunarDay(day) ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500')
               ]"
             >
@@ -264,9 +259,9 @@ function isSpecialLunarDay(day) {
     </div>
 
     <!-- Calendar Legend -->
-    <div class="mt-4 pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-semibold shrink-0">
+    <div class="mt-4 pt-2 flex flex-wrap items-center justify-center gap-x-3.5 sm:gap-x-4 gap-y-1.5 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-semibold shrink-0">
       <div class="flex items-center gap-1">
-        <span class="w-2 h-2 rounded-full bg-red-500"></span>
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
         <span>Hôm nay</span>
       </div>
       <div class="flex items-center gap-1">
@@ -289,6 +284,10 @@ function isSpecialLunarDay(day) {
       <div class="flex items-center gap-1">
         <span class="w-2 h-2 rounded-full bg-sky-500"></span>
         <span>Cá nhân</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <span class="text-violet-600 dark:text-violet-400 font-extrabold text-[11px] leading-none">15</span>
+        <span>Tháng nhuận</span>
       </div>
     </div>
   </div>
